@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">PeakFit</string>
+    <string name="login_intro">Untuk memulai, silahkan masuk\n dengan akun Google.</string>
+    <string name="login">Pilih Akun</string>
+    <string name="lainnya">Opsi Lainnya</string>
+    <string name="logout">Keluar</string>
 </resources>

@@ -30,7 +30,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.musaan0129.peakfit.R
 import com.musaan0129.peakfit.navigation.AppNavGraph
-import com.musaan0129.peakfit.navigation.Screen
+import com.musaan0129.peakfit.navigation.NavRoutes
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,87 +42,98 @@ fun PeakFitAppBar() {
         NavItem(
             deskripsi = stringResource(R.string.list_adventure),
             icon = painterResource(R.drawable.baseline_format_list_bulleted_24),
-            route = Screen.ListAdventure.route
+            route = NavRoutes.ListAdventure.route
         ),
         NavItem(
             deskripsi = stringResource(R.string.go_hike),
             icon = painterResource(R.drawable.baseline_hiking_24),
-            route = Screen.GoHike.route
+            route = NavRoutes.GoHike.route
         ),
         NavItem(
             deskripsi = stringResource(R.string.calories_burn),
             icon = painterResource(R.drawable.outline_steps_24),
-            route = Screen.CaloriesBurn.route
+            route = NavRoutes.CaloriesBurn.route
         ),
     )
 
     PeakFitTheme {
+        // 👇 Ambil route saat ini
+        val navBackStackEntry by navController.currentBackStackEntryAsState()
+        val currentDestination = navBackStackEntry?.destination
+        val currentRoute = currentDestination?.route
+
+        // 👇 Tentukan apakah sedang di halaman Profile
+        val isProfileScreen = currentRoute == NavRoutes.Profile.route
+
         Scaffold(
             modifier = Modifier.fillMaxSize(),
+
+            // 👇 TopBar hanya tampil kalau bukan di halaman Profile
             topBar = {
-                TopAppBar(
-                    title = {
-                        Image(
-                            painter = painterResource(R.drawable.logo_removebg_preview),
-                            contentDescription = stringResource(R.string.app_name),
-                            modifier = Modifier.size(65.dp),
-                        )
-                    },
-                    colors = TopAppBarDefaults.mediumTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        titleContentColor = MaterialTheme.colorScheme.primary
-                    ),
-                    actions = {
-                        IconButton(onClick = {
-                            navController.navigate(Screen.Profile.route)
-                        }) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.outline_account_circle_24),
-                                contentDescription = "Profile",
-                                tint = MaterialTheme.colorScheme.secondary
+                if (!isProfileScreen) {
+                    TopAppBar(
+                        title = {
+                            Image(
+                                painter = painterResource(R.drawable.logo_removebg_preview),
+                                contentDescription = stringResource(R.string.app_name),
+                                modifier = Modifier.size(65.dp),
                             )
-                        }
-                        IconButton(onClick = {}) {
-                            Icon(
-                                imageVector = Icons.Filled.MoreVert,
-                                contentDescription = "Lainnya",
-                                tint = MaterialTheme.colorScheme.secondary
-                            )
-                        }
-                    }
-                )
-            },
-            bottomBar = {
-                NavigationBar {
-                    // 4. Dapatkan rute saat ini dari NavController
-                    val navBackStackEntry by navController.currentBackStackEntryAsState()
-                    val currentDestination = navBackStackEntry?.destination
-
-                    navItemList.forEach { navItem ->
-                        NavigationBarItem(
-                            // 5. Cek 'selected' berdasarkan rute
-                            selected = currentDestination?.hierarchy?.any { it.route == navItem.route } == true,
-
-                            // 6. 'onClick' sekarang menjalankan navigasi
-                            onClick = {
-                                navController.navigate(navItem.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = {
+                        },
+                        colors = TopAppBarDefaults.mediumTopAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            titleContentColor = MaterialTheme.colorScheme.primary
+                        ),
+                        actions = {
+                            IconButton(onClick = {
+                                navController.navigate(NavRoutes.Profile.route)
+                            }) {
                                 Icon(
-                                    painter = navItem.icon,
-                                    contentDescription = "Icon",
+                                    painter = painterResource(id = R.drawable.outline_account_circle_24),
+                                    contentDescription = "Profile",
+                                    tint = MaterialTheme.colorScheme.secondary
                                 )
-                            },
-                            label = {
-                                Text(text = navItem.deskripsi)
                             }
-                        )
+                            IconButton(onClick = {}) {
+                                Icon(
+                                    imageVector = Icons.Filled.MoreVert,
+                                    contentDescription = "Lainnya",
+                                    tint = MaterialTheme.colorScheme.secondary
+                                )
+                            }
+                        }
+                    )
+                }
+            },
+
+            // 👇 BottomBar juga hanya tampil kalau bukan di halaman Profile
+            bottomBar = {
+                if (!isProfileScreen) {
+                    NavigationBar {
+                        navItemList.forEach { navItem ->
+                            NavigationBarItem(
+                                selected = currentDestination?.hierarchy?.any {
+                                    it.route == navItem.route
+                                } == true,
+                                onClick = {
+                                    navController.navigate(navItem.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                icon = {
+                                    Icon(
+                                        painter = navItem.icon,
+                                        contentDescription = "Icon",
+                                    )
+                                },
+                                label = {
+                                    Text(text = navItem.deskripsi)
+                                }
+                            )
+                        }
                     }
                 }
             }

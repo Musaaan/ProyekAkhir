@@ -8,4 +8,5 @@ sealed class Screen(val route: String) {
 
     // Rute layar lain
     data object Profile : Screen("profile")
+    data object NewAdventure : Screen("new_adventure")
 }

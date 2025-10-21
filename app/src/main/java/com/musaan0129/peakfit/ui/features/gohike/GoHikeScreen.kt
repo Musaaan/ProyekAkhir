@@ -22,9 +22,10 @@ fun GoHikeScreen(
     onNewAdventureClicked: () -> Unit
 ) {
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF1A3B2F))
+            .then(modifier)
             .padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center

@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,13 +20,14 @@ import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 
 @Composable
-fun ListAdventureItem(adventure: Adventure) {
+fun ListAdventureItem(adventure: Adventure, onClick: () -> Unit) {
     val iconRes = when (adventure.type) {
         AdventureType.CAMP -> R.drawable.outline_camping_24
         AdventureType.ONE_DAY -> R.drawable.outline_steps_24
     }
 
     Card(
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -59,7 +61,8 @@ fun ListAdventureItem(adventure: Adventure) {
                 modifier = Modifier
                     .size(48.dp)
                     .padding(start = 8.dp),
-                alignment = Alignment.CenterEnd // ini mengikuti arah layout (bisa kiri/kanan)
+                alignment = Alignment.CenterEnd,
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant)
             )
         }
     }
@@ -80,7 +83,8 @@ fun ListAdventureItemPreview() {
                 durasi = "0",
                 step = 0,
                 calories = 0
-            )
+            ),
+            onClick = {}
         )
     }
 }

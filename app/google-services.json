@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "709530532157",
+    "project_id": "peakfit-ec009",
+    "storage_bucket": "peakfit-ec009.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:709530532157:android:0a6e9080aeb0bf5be9ad54",
+        "android_client_info": {
+          "package_name": "com.musaan0129.peakfit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "709530532157-c032t4mvuughl3ubrr7krilcm9dh6n9g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.musaan0129.peakfit",
+            "certificate_hash": "2be9715dd512cbe8c7836279849921bae53176b3"
+          }
+        },
+        {
+          "client_id": "709530532157-qdgdchgnqhuldpu6tssktdtqph1koa41.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZS3F5COQ_4Y2lI9MwRfm2s230BjAUq6U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "709530532157-qdgdchgnqhuldpu6tssktdtqph1koa41.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

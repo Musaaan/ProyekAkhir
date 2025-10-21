@@ -3,4 +3,8 @@
     <string name="list_adventure">My Adventure</string>
     <string name="go_hike">Go Hike</string>
     <string name="calories_burn">Calories Burn</string>
+    <string name="login_intro">Hi User, ready for a new Adventure?\n Silahkan masuk dengan akun Google</string>
+    <string name="login">Pilih Akun</string>
+    <string name="lainnya">Opsi Lainnya</string>
+    <string name="logout">Keluar</string>
 </resources>

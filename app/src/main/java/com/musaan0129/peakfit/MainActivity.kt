@@ -6,17 +6,18 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.musaan0129.peakfit.ui.components.PeakFitAppBar
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
+import com.musaan0129.peakfit.ui.WelcomeScreen
+import com.musaan0129.peakfit.ui.screen.app.PeakFitApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
             PeakFitTheme {
+                PeakFitApp()
                 PeakFitAppBar()
             }
         }
@@ -33,8 +34,11 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun DosenAppPreview() {
     PeakFitTheme {
-        Greeting("Android")
+        WelcomeScreen(
+            appLogo = R.mipmap.ic_launcher,
+            appName = R.string.app_name
+        )
     }
 }

@@ -1,6 +1,5 @@
 package com.musaan0129.peakfit.util
 
-import androidx.compose.animation.scaleIn
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
@@ -10,7 +9,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.stateIn
 
-object Sharedutil {
+object AppUtil {
     fun getUserFlow(scope: CoroutineScope) = callbackFlow {
         val listener = FirebaseAuth.AuthStateListener{
             trySend(it.currentUser)

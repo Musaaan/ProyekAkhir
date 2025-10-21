@@ -1,4 +1,4 @@
-package com.musaan0129.peakfit.ui.theme
+package com.musaan0129.peakfit.ui
 
 import android.content.Intent
 import android.graphics.drawable.AdaptiveIconDrawable
@@ -8,6 +8,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -61,34 +63,48 @@ fun WelcomeScreen(
 ) {
     val contract = FirebaseAuthUIActivityResultContract()
     val launcher = rememberLauncherForActivityResult(contract) { }
-    Column(
+
+    Box(
         modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+        contentAlignment = Alignment.Center
     ) {
+        //Background Image
         Image(
+            painter = painterResource(id = R.drawable.background_peakfit),
+            contentDescription = null,
             modifier = Modifier
-                .fillMaxWidth(0.5f)
-                .padding(bottom = 32.dp)
-                .aspectRatio(1f)
-                .clip(CircleShape),
-            painter = adaptiveIconPainterResource(appLogo),
-            contentDescription = stringResource(appName)
+                .fillMaxSize(),
+            contentScale = ContentScale.Crop
         )
-        Text(
-            text = stringResource(appName),
-            fontSize = 32.sp
-        )
-        Text(
-            text = stringResource(R.string.login_intro),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(16.dp, 72.dp, 16.dp, 16.dp)
-        )
-        Button(onClick = { launcher.launch(getSigninIntent())}) {
-            Text(text = stringResource(R.string.login))
-        }
+        Column(
+            modifier = modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                modifier = Modifier
+                    .fillMaxWidth(0.5f)
+                    .padding(bottom = 32.dp)
+                    .aspectRatio(1f)
+                    .clip(CircleShape),
+                painter = adaptiveIconPainterResource(appLogo),
+                contentDescription = stringResource(appName)
+            )
+            Text(
+                text = stringResource(appName),
+                fontSize = 32.sp
+            )
+            Text(
+                text = stringResource(R.string.login_intro),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(16.dp, 72.dp, 16.dp, 16.dp)
+            )
+            Button(onClick = { launcher.launch(getSigninIntent())}) {
+                Text(text = stringResource(R.string.login))
+            }
         }
     }
+}
 private fun getSigninIntent(): Intent {
     return AuthUI.getInstance()
         .createSignInIntentBuilder()

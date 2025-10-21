@@ -1,4 +1,4 @@
-package com.musaan0129.peakfit.ui.gohike
+package com.musaan0129.peakfit.ui.features.gohike
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -17,7 +17,10 @@ import androidx.compose.ui.unit.sp
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 @Composable
-fun GoHikeScreen(modifier: Modifier = Modifier) {
+fun GoHikeScreen(
+    modifier: Modifier = Modifier,
+    onNewAdventureClicked: () -> Unit
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -44,7 +47,7 @@ fun GoHikeScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(48.dp))
 
         Button(
-            onClick = { /* TODO: New Adventure click */ },
+            onClick = onNewAdventureClicked,
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color(0xFF388E3C)
             ),
@@ -60,8 +63,8 @@ fun GoHikeScreen(modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true)
 @Composable
-fun HomepagePreview() {
+fun GoHikeScreenPreview() {
     PeakFitTheme {
-        GoHikeScreen()
+        GoHikeScreen(onNewAdventureClicked = {})
     }
 }

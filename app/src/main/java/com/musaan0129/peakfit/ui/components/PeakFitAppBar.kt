@@ -1,8 +1,7 @@
-package com.musaan0129.peakfit.ui
+package com.musaan0129.peakfit.ui.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,42 +19,44 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.musaan0129.peakfit.R
-import com.musaan0129.peakfit.ui.gohike.GoHikeScreen
+import com.musaan0129.peakfit.navigation.AppNavGraph
+import com.musaan0129.peakfit.navigation.Screen
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PeakFitAppBar() {
+    val navController = rememberNavController()
+
     val navItemList = listOf(
         NavItem(
             deskripsi = stringResource(R.string.list_adventure),
-            icon = painterResource(R.drawable.baseline_format_list_bulleted_24)
+            icon = painterResource(R.drawable.baseline_format_list_bulleted_24),
+            route = Screen.ListAdventure.route
         ),
         NavItem(
             deskripsi = stringResource(R.string.go_hike),
-            icon = painterResource(R.drawable.baseline_hiking_24)
+            icon = painterResource(R.drawable.baseline_hiking_24),
+            route = Screen.GoHike.route
         ),
         NavItem(
             deskripsi = stringResource(R.string.calories_burn),
-            icon = painterResource(R.drawable.outline_steps_24)
+            icon = painterResource(R.drawable.outline_steps_24),
+            route = Screen.CaloriesBurn.route
         ),
     )
 
     PeakFitTheme {
-        var selectedIndex by remember {
-            mutableStateOf(0)
-        }
-
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             topBar = {
@@ -72,7 +73,9 @@ fun PeakFitAppBar() {
                         titleContentColor = MaterialTheme.colorScheme.primary
                     ),
                     actions = {
-                        IconButton(onClick = {}) {
+                        IconButton(onClick = {
+                            navController.navigate(Screen.Profile.route)
+                        }) {
                             Icon(
                                 painter = painterResource(id = R.drawable.outline_account_circle_24),
                                 contentDescription = "Profile",
@@ -91,11 +94,24 @@ fun PeakFitAppBar() {
             },
             bottomBar = {
                 NavigationBar {
-                    navItemList.forEachIndexed { index, navItem ->
+                    // 4. Dapatkan rute saat ini dari NavController
+                    val navBackStackEntry by navController.currentBackStackEntryAsState()
+                    val currentDestination = navBackStackEntry?.destination
+
+                    navItemList.forEach { navItem ->
                         NavigationBarItem(
-                            selected = selectedIndex == index,
+                            // 5. Cek 'selected' berdasarkan rute
+                            selected = currentDestination?.hierarchy?.any { it.route == navItem.route } == true,
+
+                            // 6. 'onClick' sekarang menjalankan navigasi
                             onClick = {
-                                selectedIndex = index
+                                navController.navigate(navItem.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             },
                             icon = {
                                 Icon(
@@ -111,31 +127,10 @@ fun PeakFitAppBar() {
                 }
             }
         ) { innerPadding ->
-            when (selectedIndex) {
-                0 -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(text = "List Adventure Screen")
-                    }
-                }
-                1 -> {
-                    GoHikeScreen(modifier = Modifier.padding(innerPadding))
-                }
-                2 -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(text = "Calories Burn Screen")
-                    }
-                }
-            }
+            AppNavGraph(
+                navController = navController,
+                modifier = Modifier.padding(innerPadding)
+            )
         }
     }
 }

@@ -23,7 +23,6 @@ fun ListAdventureScreen() {
     var selectedAdventure by remember { mutableStateOf<Adventure?>(null) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    // State untuk menampilkan sheet
     var showSheet by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {

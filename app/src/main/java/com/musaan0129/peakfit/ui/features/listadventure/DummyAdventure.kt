@@ -1,7 +1,5 @@
 package com.musaan0129.peakfit.ui.features.listadventure
 
-import com.musaan0129.peakfit.navigation.NavRoutes
-
 object DummyAdventure {
     //buat dummy doang request nama gunung boleh
     fun getDummyData(): List<Adventure> {

@@ -39,11 +39,11 @@ fun ListAdventureItem(adventure: Adventure, onClick: () -> Unit) {
                 .padding(16.dp)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween // ini juga aware RTL
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column(
                 verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.Start // teks tetap di awal
+                horizontalAlignment = Alignment.Start
             ) {
                 Text(
                     text = adventure.namaGunung,

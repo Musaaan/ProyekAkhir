@@ -15,8 +15,7 @@ firebaseBom = "34.4.0"
 firebaseUiAuth = "9.0.0"
 coilCompoese = "2.7.0"
 googleServices = "4.4.2"
-material3 = "1.4.0"
-
+lifecycleVMCompose = "2.8.4"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

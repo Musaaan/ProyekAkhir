@@ -1,41 +1,115 @@
 {
   "project_info": {
-    "project_number": "709530532157",
-    "project_id": "peakfit-ec009",
-    "storage_bucket": "peakfit-ec009.firebasestorage.app"
+    "project_number": "38641538613",
+    "project_id": "mobpro2-ac4c2",
+    "storage_bucket": "mobpro2-ac4c2.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:709530532157:android:0a6e9080aeb0bf5be9ad54",
+        "mobilesdk_app_id": "1:38641538613:android:cc744741366edeaafb437c",
         "android_client_info": {
-          "package_name": "com.musaan0129.peakfit"
+          "package_name": "com.musaan0129.mobpro2"
         }
       },
       "oauth_client": [
         {
-          "client_id": "709530532157-c032t4mvuughl3ubrr7krilcm9dh6n9g.apps.googleusercontent.com",
+          "client_id": "38641538613-j9tssoh5h3ih08b3gmambp7krrfm2bs6.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.musaan0129.peakfit",
-            "certificate_hash": "2be9715dd512cbe8c7836279849921bae53176b3"
+            "package_name": "com.musaan0129.mobpro2",
+            "certificate_hash": "27247104a006ff6bd61da4c84315ce4fa2e11560"
           }
         },
         {
-          "client_id": "709530532157-qdgdchgnqhuldpu6tssktdtqph1koa41.apps.googleusercontent.com",
+          "client_id": "38641538613-9a121jt3n4mc63moickgjargundaj3hu.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCZS3F5COQ_4Y2lI9MwRfm2s230BjAUq6U"
+          "current_key": "AIzaSyAIHZhmhTf1qmjscBqbFfSUB_MCqecGhhs"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "709530532157-qdgdchgnqhuldpu6tssktdtqph1koa41.apps.googleusercontent.com",
+              "client_id": "38641538613-01rootmhaqvrgli7g6pp8n73gfck6unj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38641538613:android:245c5e0715c43bfafb437c",
+        "android_client_info": {
+          "package_name": "com.musaan0129.mobpro2m"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "38641538613-7i4ts4bqho60ima3o4mdsq41tldv7474.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.musaan0129.mobpro2m",
+            "certificate_hash": "27247104a006ff6bd61da4c84315ce4fa2e11560"
+          }
+        },
+        {
+          "client_id": "38641538613-9a121jt3n4mc63moickgjargundaj3hu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIHZhmhTf1qmjscBqbFfSUB_MCqecGhhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "38641538613-01rootmhaqvrgli7g6pp8n73gfck6unj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38641538613:android:6181ec39367e6da0fb437c",
+        "android_client_info": {
+          "package_name": "com.musaan0129.peakfit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "38641538613-p81sai55ehk06ephn7b900pt9higjq8d.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.musaan0129.peakfit",
+            "certificate_hash": "27247104a006ff6bd61da4c84315ce4fa2e11560"
+          }
+        },
+        {
+          "client_id": "38641538613-9a121jt3n4mc63moickgjargundaj3hu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIHZhmhTf1qmjscBqbFfSUB_MCqecGhhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "38641538613-01rootmhaqvrgli7g6pp8n73gfck6unj.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

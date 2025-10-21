@@ -20,12 +20,14 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.google.firebase.auth.FirebaseUser
+import com.musaan0129.peakfit.R
 
 @Composable
 fun UserProfileCard(
     user: FirebaseUser,
     modifier: Modifier = Modifier
 ){
+
     OutlinedCard (
         modifier = modifier.fillMaxWidth()
     ){

@@ -50,6 +50,10 @@ import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 fun PeakFitAppBar() {
 
     val navController = rememberNavController()
+
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
+
     val navItemList = listOf(
 
 
@@ -70,6 +74,14 @@ fun PeakFitAppBar() {
         ),
     )
 
+    val mainScreenRoutes = listOf(
+        Screen.ListAdventure.route,
+        Screen.GoHike.route,
+        Screen.CaloriesBurn.route
+    )
+
+    val showBars = currentDestination?.route in mainScreenRoutes
+
     PeakFitTheme {
         // 👇 Ambil route saat ini
         val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -84,6 +96,39 @@ fun PeakFitAppBar() {
 
             // 👇 TopBar hanya tampil kalau bukan di halaman Profile
             topBar = {
+                if (showBars) {
+                    TopAppBar(
+                        title = {
+                            Image(
+                                painter = painterResource(R.drawable.logo_removebg_preview),
+                                contentDescription = stringResource(R.string.app_name),
+                                modifier = Modifier.size(65.dp),
+                            )
+                        },
+                        colors = TopAppBarDefaults.mediumTopAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            titleContentColor = MaterialTheme.colorScheme.primary
+                        ),
+                        actions = {
+                            IconButton(onClick = {
+                                navController.navigate(Screen.Profile.route)
+                            }) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.outline_account_circle_24),
+                                    contentDescription = "Profile",
+                                    tint = MaterialTheme.colorScheme.secondary
+                                )
+                            }
+                            IconButton(onClick = {}) {
+                                Icon(
+                                    imageVector = Icons.Filled.MoreVert,
+                                    contentDescription = "Lainnya",
+                                    tint = MaterialTheme.colorScheme.secondary
+                                )
+                            }
+                        }
+                    )
+                }
                 if (!isProfileScreen) {
                     TopAppBar(
                         title = {
@@ -121,6 +166,38 @@ fun PeakFitAppBar() {
 
             // 👇 BottomBar juga hanya tampil kalau bukan di halaman Profile
             bottomBar = {
+                if (showBars) { // <-- TAMBAHKAN IF INI
+                    NavigationBar {
+                        // 4. Dapatkan rute saat ini dari NavController
+                        val navBackStackEntry by navController.currentBackStackEntryAsState()
+                        val currentDestination = navBackStackEntry?.destination
+
+                        navItemList.forEach { navItem ->
+                            NavigationBarItem(
+                                // 5. Cek 'selected' berdasarkan rute
+                                selected = currentDestination?.hierarchy?.any { it.route == navItem.route } == true,
+
+                                // 6. 'onClick' sekarang menjalankan navigasi
+                                onClick = {
+                                    navController.navigate(navItem.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                },
+                                icon = {
+                                    Icon(
+                                        painter = navItem.icon,
+                                        contentDescription = "Icon",
+                                    )
+                                },
+                                label = {
+                                    Text(text = navItem.deskripsi)
+                                }
+                            )
+                        }
                 if (!isProfileScreen) {
                     NavigationBar {
                         navItemList.forEach { navItem ->

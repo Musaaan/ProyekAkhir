@@ -20,7 +20,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,7 +30,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -40,9 +38,6 @@ import com.firebase.ui.auth.AuthUI
 import com.musaan0129.peakfit.R
 import com.musaan0129.peakfit.navigation.AppNavGraph
 import com.musaan0129.peakfit.navigation.NavRoutes
-import com.musaan0129.peakfit.ui.WelcomeScreen
-import com.musaan0129.peakfit.ui.main.MainScreen
-import com.musaan0129.peakfit.ui.screen.app.AppViewModel
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,8 +46,6 @@ fun PeakFitAppBar() {
 
     val navController = rememberNavController()
     val navItemList = listOf(
-
-
         NavItem(
             deskripsi = stringResource(R.string.list_adventure),
             icon = painterResource(R.drawable.baseline_format_list_bulleted_24),
@@ -71,20 +64,24 @@ fun PeakFitAppBar() {
     )
 
     PeakFitTheme {
-        // 👇 Ambil route saat ini
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentDestination = navBackStackEntry?.destination
         val currentRoute = currentDestination?.route
 
-        // 👇 Tentukan apakah sedang di halaman Profile
-        val isProfileScreen = currentRoute == NavRoutes.Profile.route
+        // LOGIKA BARU UNTUK MENAMPILKAN BAR:
+        // Tentukan rute mana saja yang BUKAN layar utama
+        val isNonMainScreen = currentRoute == NavRoutes.Profile.route ||
+                currentRoute == NavRoutes.NewAdventure.route ||
+                currentRoute == NavRoutes.WellcomeScreen.route // Opsional, jika perlu disembunyikan juga
+
+        val showBars = !isNonMainScreen
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
 
-            // 👇 TopBar hanya tampil kalau bukan di halaman Profile
+            // GANTI Logika 'if' di sini
             topBar = {
-                if (!isProfileScreen) {
+                if (showBars) {
                     TopAppBar(
                         title = {
                             Image(
@@ -107,21 +104,16 @@ fun PeakFitAppBar() {
                                     tint = MaterialTheme.colorScheme.secondary
                                 )
                             }
-                            IconButton(onClick = {}) {
-                                Icon(
-                                    imageVector = Icons.Filled.MoreVert,
-                                    contentDescription = "Lainnya",
-                                    tint = MaterialTheme.colorScheme.secondary
-                                )
-                            }
+                            // GANTI IconButton kosong dengan LogoutAction
+                            LogoutAction()
                         }
                     )
                 }
             },
 
-            // 👇 BottomBar juga hanya tampil kalau bukan di halaman Profile
+            // GANTI Logika 'if' di sini juga
             bottomBar = {
-                if (!isProfileScreen) {
+                if (showBars) {
                     NavigationBar {
                         navItemList.forEach { navItem ->
                             NavigationBarItem(
@@ -168,7 +160,8 @@ private fun LogoutAction() {
         Icon(
             imageVector = Icons.Filled.MoreVert,
             contentDescription = stringResource(R.string.lainnya),
-            tint = MaterialTheme.colorScheme.primary
+            // SARAN: Ubah tint ke secondary agar seragam
+            tint = MaterialTheme.colorScheme.secondary
         )
         DropdownMenu(
             expanded = expanded,
@@ -187,6 +180,7 @@ private fun LogoutAction() {
     }
 }
 
+// ... (Preview tetap sama)
 @Preview(showBackground = true)
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
 @Composable

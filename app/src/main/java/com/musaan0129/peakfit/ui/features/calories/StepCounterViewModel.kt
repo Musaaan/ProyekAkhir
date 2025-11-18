@@ -20,13 +20,16 @@ class StepCounterViewModel : ViewModel(), SensorEventListener {
     val calories = _calories.asStateFlow()
 
     private var sensorManager: SensorManager? = null
-    private var isTracking = false
-    private var startStepCount: Float? = null
+
+    private val _isTracking = MutableStateFlow(false)
+    val isTracking = _isTracking.asStateFlow()
+
+
 
 
     fun startTracking(context: Context) {
-        if (isTracking) return
-        isTracking = true
+        if (_isTracking.value) return // sudah tracking, jangan ulang
+        _isTracking.value = true
 
         sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
         val stepSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_STEP_DETECTOR)
@@ -34,21 +37,15 @@ class StepCounterViewModel : ViewModel(), SensorEventListener {
         if (stepSensor != null) {
             sensorManager?.registerListener(this, stepSensor, SensorManager.SENSOR_DELAY_UI)
         } else {
-            println("❌ Sensor TYPE_STEP_COUNTER tidak tersedia di perangkat ini.")
+            println("❌ Sensor TYPE_STEP_DETECTOR tidak tersedia.")
         }
-
-        if (stepSensor == null) {
-            println("❌ Tidak ada sensor langkah di perangkat ini")
-        } else {
-            println("✅ Sensor langkah ditemukan: ${stepSensor.name}")
-        }
-
     }
 
-    fun stopTracking(){
-        isTracking = false
+    fun stopTracking() {
+        _isTracking.value = false
         sensorManager?.unregisterListener(this)
     }
+
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
@@ -70,4 +67,6 @@ class StepCounterViewModel : ViewModel(), SensorEventListener {
         super.onCleared()
         stopTracking()
     }
+
+
 }

@@ -19,8 +19,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun CaloriesScreen(viewModel: StepCounterViewModel = viewModel()) {
     val context = LocalContext.current
+
     val steps by viewModel.steps.collectAsState()
     val calories by viewModel.calories.collectAsState()
+    val isTracking by viewModel.isTracking.collectAsState() // ✅ tambahkan di ViewModel
 
     Column(
         modifier = Modifier
@@ -29,29 +31,44 @@ fun CaloriesScreen(viewModel: StepCounterViewModel = viewModel()) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Calories Burn", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text(
+            "Calories Burn",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+
         Spacer(modifier = Modifier.height(24.dp))
+
         Text("Langkah: $steps", style = MaterialTheme.typography.bodyLarge)
         Text("Kalori Terbakar: $calories kcal", style = MaterialTheme.typography.bodyLarge)
 
         Spacer(modifier = Modifier.height(32.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Button(onClick = {
-                val granted = checkAndRequestPermission(context)
-                if (granted) {
-                    viewModel.startTracking(context)
+
+        if (!isTracking) {
+            Button(
+                onClick = {
+                    val granted = checkAndRequestPermission(context)
+                    if (granted) {
+                        viewModel.startTracking(context)
+                    }
                 }
-            }) {
+            ) {
                 Text("Mulai")
             }
-
-            Button(onClick = { viewModel.stopTracking() }) {
+        } else {
+            Button(
+                onClick = { viewModel.stopTracking() },
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+            ) {
                 Text("Berhenti")
             }
         }
     }
 }
 
+/**
+ * ✅ Fungsi untuk memastikan izin sensor aktivitas telah diberikan
+ */
 private fun checkAndRequestPermission(context: Context): Boolean {
     val activity = context as? Activity ?: return false
     return if (ContextCompat.checkSelfPermission(
@@ -67,4 +84,3 @@ private fun checkAndRequestPermission(context: Context): Boolean {
         false
     } else true
 }
-

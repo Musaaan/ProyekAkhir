@@ -1,94 +1,20 @@
 {
   "project_info": {
-    "project_number": "38641538613",
-    "project_id": "mobpro2-ac4c2",
-    "storage_bucket": "mobpro2-ac4c2.firebasestorage.app"
+    "project_number": "623290287780",
+    "project_id": "peakfit-c8c4f",
+    "storage_bucket": "peakfit-c8c4f.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:38641538613:android:cc744741366edeaafb437c",
-        "android_client_info": {
-          "package_name": "com.musaan0129.mobpro2"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "38641538613-j9tssoh5h3ih08b3gmambp7krrfm2bs6.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.musaan0129.mobpro2",
-            "certificate_hash": "27247104a006ff6bd61da4c84315ce4fa2e11560"
-          }
-        },
-        {
-          "client_id": "38641538613-9a121jt3n4mc63moickgjargundaj3hu.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAIHZhmhTf1qmjscBqbFfSUB_MCqecGhhs"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "38641538613-01rootmhaqvrgli7g6pp8n73gfck6unj.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:38641538613:android:245c5e0715c43bfafb437c",
-        "android_client_info": {
-          "package_name": "com.musaan0129.mobpro2m"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "38641538613-7i4ts4bqho60ima3o4mdsq41tldv7474.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.musaan0129.mobpro2m",
-            "certificate_hash": "27247104a006ff6bd61da4c84315ce4fa2e11560"
-          }
-        },
-        {
-          "client_id": "38641538613-9a121jt3n4mc63moickgjargundaj3hu.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAIHZhmhTf1qmjscBqbFfSUB_MCqecGhhs"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "38641538613-01rootmhaqvrgli7g6pp8n73gfck6unj.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:38641538613:android:6181ec39367e6da0fb437c",
+        "mobilesdk_app_id": "1:623290287780:android:f935479b35cd21484e0831",
         "android_client_info": {
           "package_name": "com.musaan0129.peakfit"
         }
       },
       "oauth_client": [
         {
-          "client_id": "38641538613-p81sai55ehk06ephn7b900pt9higjq8d.apps.googleusercontent.com",
+          "client_id": "623290287780-sav13bmn144ev7dduajb1r6rb9gl87cu.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.musaan0129.peakfit",
@@ -96,20 +22,20 @@
           }
         },
         {
-          "client_id": "38641538613-9a121jt3n4mc63moickgjargundaj3hu.apps.googleusercontent.com",
+          "client_id": "623290287780-ral2qk5naqifqoqvtdmtv3koeq0kmp92.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAIHZhmhTf1qmjscBqbFfSUB_MCqecGhhs"
+          "current_key": "AIzaSyAi-My5M_M4RVuVJVdXWjgSql_wxO4VUBA"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "38641538613-01rootmhaqvrgli7g6pp8n73gfck6unj.apps.googleusercontent.com",
+              "client_id": "623290287780-4j4tqilgrprl2pf4rjaucmm45l80c9fj.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

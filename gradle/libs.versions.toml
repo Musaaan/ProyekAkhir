@@ -10,6 +10,7 @@ activityCompose = "1.8.0"
 composeBom = "2024.09.00"
 navCompose = "2.8.7"
 mapcompose = "2.12.12"
+viewmodelCompose = "2.8.7"
 
 
 
@@ -17,7 +18,7 @@ firebaseBom = "34.4.0"
 firebaseUiAuth = "9.0.0"
 coilCompoese = "2.7.0"
 googleServices = "4.4.2"
-lifecycleVMCompose = "2.8.4"
+lifecycleVMCompose = "2.8.7"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -40,8 +41,7 @@ material3 = { group = "androidx.compose.material3", name = "material3" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom"}
 firebase-ui-auth = { module = "com.firebaseui:firebase-ui-auth", version.ref = "firebaseUiAuth"}
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompoese"}
-mapcompose = { module = "ovh.plrapps:mapcompose", version.ref = "mapcompose" }
-
+ovh-plrapps-mapcompose = { module = "ovh.plrapps:mapcompose", version.ref = "mapcompose"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

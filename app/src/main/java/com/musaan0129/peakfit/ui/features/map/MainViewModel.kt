@@ -2,6 +2,8 @@ package com.musaan0129.peakfit.ui.features.map
 
 import androidx.lifecycle.ViewModel
 import ovh.plrapps.mapcompose.api.addLayer
+import ovh.plrapps.mapcompose.api.enableRotation
+import ovh.plrapps.mapcompose.api.enableZooming
 import ovh.plrapps.mapcompose.api.scale
 import ovh.plrapps.mapcompose.core.TileStreamProvider
 import ovh.plrapps.mapcompose.ui.layout.Forced
@@ -25,6 +27,8 @@ class MainViewModel : ViewModel(){
     ){
         minimumScaleMode(Forced((1 / 2.0.pow(maxLevel - minLevel)).toFloat()))
     }.apply {
+        enableZooming()
+        enableRotation()
         addLayer(tileStreamProvider)
         scale = 2f
     }

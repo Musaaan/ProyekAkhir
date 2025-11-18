@@ -10,8 +10,8 @@ activityCompose = "1.8.0"
 composeBom = "2024.09.00"
 navCompose = "2.8.7"
 mapcompose = "2.12.12"
-viewmodelCompose = "2.8.7"
-
+accompanist = "0.36.0"
+googleGms = "21.3.0"
 
 
 firebaseBom = "34.4.0"
@@ -42,6 +42,8 @@ firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "fir
 firebase-ui-auth = { module = "com.firebaseui:firebase-ui-auth", version.ref = "firebaseUiAuth"}
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompoese"}
 ovh-plrapps-mapcompose = { module = "ovh.plrapps:mapcompose", version.ref = "mapcompose"}
+accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist"}
+google-gms-location = {group = "com.google.android.gms", name = "play-services-location", version.ref = "googleGms"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

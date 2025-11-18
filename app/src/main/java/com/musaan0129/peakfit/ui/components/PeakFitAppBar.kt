@@ -72,7 +72,8 @@ fun PeakFitAppBar() {
         // Tentukan rute mana saja yang BUKAN layar utama
         val isNonMainScreen = currentRoute == NavRoutes.Profile.route ||
                 currentRoute == NavRoutes.NewAdventure.route ||
-                currentRoute == NavRoutes.WellcomeScreen.route // Opsional, jika perlu disembunyikan juga
+                currentRoute == NavRoutes.WellcomeScreen.route ||
+                currentRoute == NavRoutes.Map.route
 
         val showBars = !isNonMainScreen
 

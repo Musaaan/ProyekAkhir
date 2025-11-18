@@ -35,35 +35,36 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.Alignment
+import com.musaan0129.peakfit.navigation.NavRoutes
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 val dummyMountainData = listOf(
     ProvinceGroup(
         provinceName = "West Java",
         mountains = listOf(
-            Mountain("1", "Gede"),
-            Mountain("2", "Pangrango"),
-            Mountain("3", "Ciremai"),
-            Mountain("4", "Papandayan")
+            Mountain("1", "Gede", 0.53,0.52),
+//            Mountain("2", "Pangrango"),
+//            Mountain("3", "Ciremai"),
+//            Mountain("4", "Papandayan")
         )
     ),
     ProvinceGroup(
         provinceName = "Central Java",
         mountains = listOf(
-            Mountain("5", "Merbabu"),
-            Mountain("6", "Slamet"),
-            Mountain("7", "Sindoro"),
-            Mountain("8", "Sumbing")
+//            Mountain("5", "Merbabu"),
+//            Mountain("6", "Slamet"),
+//            Mountain("7", "Sindoro"),
+//            Mountain("8", "Sumbing")
         )
     ),
     ProvinceGroup(
         provinceName = "East Java",
         mountains = listOf(
-            Mountain("9", "Semeru"),
-            Mountain("10", "Argopuro"),
-            Mountain("11", "Arjuno"),
-            Mountain("12", "Welirang"),
-            Mountain("13", "Raung")
+//            Mountain("9", "Semeru"),
+//            Mountain("10", "Argopuro"),
+//            Mountain("11", "Arjuno"),
+//            Mountain("12", "Welirang"),
+//            Mountain("13", "Raung")
         )
     )
 )
@@ -72,7 +73,8 @@ val dummyMountainData = listOf(
 @Composable
 fun NewAdventureScreen(
     modifier: Modifier = Modifier,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onSelectMountain: (Mountain) -> Unit
 ) {
     var selectedMountain by remember { mutableStateOf<Mountain?>(null) }
 
@@ -148,15 +150,19 @@ fun NewAdventureScreen(
 
             // 3. TOMBOL MELAYANG DI LAPISAN ATAS
             Button(
-                onClick = { /* TODO: Navigasi ke halaman perlengkapan */ },
+                onClick = {
+                    selectedMountain?.let { onSelectMountain(it) }
+                },
                 enabled = selectedMountain != null,
                 modifier = Modifier
-                    .align(Alignment.BottomCenter) // <-- KUNCI UTAMA: Posisikan di bawah tengah
+                    .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .padding(16.dp)
             ) {
                 Text(text = "Confirm Selection")
             }
+
+
         }
     }
 }
@@ -166,6 +172,10 @@ fun NewAdventureScreen(
 @Composable
 fun NewAdventureScreenPreview() {
     PeakFitTheme {
-        NewAdventureScreen(onNavigateBack = {})
+        NewAdventureScreen(
+            onNavigateBack = {},
+            modifier = TODO(),
+            onSelectMountain = TODO()
+        )
     }
 }

@@ -3,11 +3,14 @@ package com.musaan0129.peakfit.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
+import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 import com.musaan0129.peakfit.ui.listadventure.ListAdventureScreen
 
@@ -40,7 +43,28 @@ fun AppNavGraph(
 
         composable(route = NavRoutes.NewAdventure.route) {
             NewAdventureScreen(
-                onNavigateBack = { navController.popBackStack() }
+                onNavigateBack = { navController.popBackStack() },
+                onSelectMountain = { mountain ->
+                    navController.navigate(
+                        NavRoutes.Map.pass(mountain.xScale, mountain.yScale)
+                    )
+                }
+            )
+        }
+
+        composable(
+            route = NavRoutes.Map.route,
+            arguments = listOf(
+                navArgument("x") { type = NavType.FloatType },
+                navArgument("y") { type = NavType.FloatType }
+            )
+        ) { backStackEntry ->
+            val x = backStackEntry.arguments?.getFloat("x")!!.toDouble()
+            val y = backStackEntry.arguments?.getFloat("y")!!.toDouble()
+
+            MapScreen(
+                xScale = x,
+                yScale = y
             )
         }
     }

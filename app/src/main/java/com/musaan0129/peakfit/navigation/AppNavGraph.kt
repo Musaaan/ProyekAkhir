@@ -8,7 +8,6 @@ import androidx.navigation.compose.composable
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
-import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 import com.musaan0129.peakfit.ui.listadventure.ListAdventureScreen
 
@@ -24,28 +23,24 @@ fun AppNavGraph(
     ) {
         composable(route = NavRoutes.ListAdventure.route) {
             ListAdventureScreen()
-        composable(route = Screen.ListAdventure.route) {
-            ListAdventureScreen(modifier = modifier)
         }
         composable(route = NavRoutes.GoHike.route) {
             GoHikeScreen(
-                modifier = modifier,
                 onNewAdventureClicked = {
-                    navController.navigate(Screen.NewAdventure.route)
+                    navController.navigate(NavRoutes.NewAdventure.route)
                 }
             )
         }
         composable(route = NavRoutes.CaloriesBurn.route) {
             CaloriesScreen()
-        composable(route = Screen.CaloriesBurn.route) {
-            CaloriesScreen(modifier = modifier)
         }
         composable(route = NavRoutes.Profile.route) {
             ProfileScreen()
         }
-        composable(route = Screen.NewAdventure.route) {
+
+        composable(route = NavRoutes.NewAdventure.route) {
             NewAdventureScreen(
-                onNavigateBack =  { navController.popBackStack() }
+                onNavigateBack = { navController.popBackStack() }
             )
         }
     }

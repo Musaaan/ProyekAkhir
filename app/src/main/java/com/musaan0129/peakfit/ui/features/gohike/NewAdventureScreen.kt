@@ -3,8 +3,10 @@ package com.musaan0129.peakfit.ui.features.gohike
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,15 +29,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.ui.Alignment
-import com.musaan0129.peakfit.navigation.NavRoutes
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 val dummyMountainData = listOf(
@@ -174,8 +173,8 @@ fun NewAdventureScreenPreview() {
     PeakFitTheme {
         NewAdventureScreen(
             onNavigateBack = {},
-            modifier = TODO(),
-            onSelectMountain = TODO()
+            modifier = Modifier,
+            onSelectMountain = {}
         )
     }
 }

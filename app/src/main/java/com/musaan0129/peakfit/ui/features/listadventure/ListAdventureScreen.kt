@@ -14,7 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.musaan0129.peakfit.ui.features.listadventure.Adventure
 import com.musaan0129.peakfit.ui.features.listadventure.AdventureDetailSheet
-import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure.getDummyData
+import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureItem
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -27,7 +27,7 @@ fun ListAdventureScreen() {
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn {
-            items(getDummyData()) { adventure ->
+            items(DummyAdventure.getDummyData()) { adventure ->
                 ListAdventureItem(
                     adventure = adventure,
                     onClick = {

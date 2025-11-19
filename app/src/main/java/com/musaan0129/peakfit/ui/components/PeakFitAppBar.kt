@@ -1,6 +1,8 @@
 package com.musaan0129.peakfit.ui.components
 
 import android.content.res.Configuration
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -40,6 +42,7 @@ import com.musaan0129.peakfit.navigation.AppNavGraph
 import com.musaan0129.peakfit.navigation.NavRoutes
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
+@RequiresApi(Build.VERSION_CODES.Q)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PeakFitAppBar() {
@@ -182,6 +185,7 @@ private fun LogoutAction() {
 }
 
 // ... (Preview tetap sama)
+@RequiresApi(Build.VERSION_CODES.Q)
 @Preview(showBackground = true)
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
 @Composable

@@ -1,4 +1,4 @@
-package com.musaan0129.peakfit.ui.listadventure
+package com.musaan0129.peakfit.ui.features.listadventure
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,10 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.musaan0129.peakfit.ui.features.listadventure.Adventure
-import com.musaan0129.peakfit.ui.features.listadventure.AdventureDetailSheet
 import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure.getDummyData
-import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

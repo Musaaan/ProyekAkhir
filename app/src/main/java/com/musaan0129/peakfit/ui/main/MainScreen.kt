@@ -16,7 +16,9 @@ fun MainScreen(
     user: FirebaseUser
 ) {
     Scaffold(
-        topBar = { AppBarWithLogout(R.string.app_name) }
+        topBar = {
+            AppBarWithLogout(R.string.app_name)
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier

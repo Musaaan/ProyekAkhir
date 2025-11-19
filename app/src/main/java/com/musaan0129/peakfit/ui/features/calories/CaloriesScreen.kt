@@ -4,6 +4,8 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,6 +18,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 
+@RequiresApi(Build.VERSION_CODES.Q)
 @Composable
 fun CaloriesScreen(viewModel: StepCounterViewModel = viewModel()) {
     val context = LocalContext.current
@@ -69,6 +72,7 @@ fun CaloriesScreen(viewModel: StepCounterViewModel = viewModel()) {
 /**
  * ✅ Fungsi untuk memastikan izin sensor aktivitas telah diberikan
  */
+@RequiresApi(Build.VERSION_CODES.Q)
 private fun checkAndRequestPermission(context: Context): Boolean {
     val activity = context as? Activity ?: return false
     return if (ContextCompat.checkSelfPermission(

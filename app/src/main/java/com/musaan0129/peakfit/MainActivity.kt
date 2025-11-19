@@ -1,8 +1,10 @@
 package com.musaan0129.peakfit
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.musaan0129.peakfit.ui.WelcomeScreen
@@ -11,6 +13,7 @@ import com.musaan0129.peakfit.ui.screen.app.AppViewModel
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 class MainActivity : ComponentActivity() {
+    @RequiresApi(Build.VERSION_CODES.Q)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

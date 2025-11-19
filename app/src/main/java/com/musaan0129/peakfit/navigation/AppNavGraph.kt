@@ -1,5 +1,7 @@
 package com.musaan0129.peakfit.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -12,8 +14,9 @@ import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
 import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
-import com.musaan0129.peakfit.ui.listadventure.ListAdventureScreen
+import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
 
+@RequiresApi(Build.VERSION_CODES.Q)
 @Composable
 fun AppNavGraph(
     navController: NavHostController,

@@ -36,10 +36,11 @@ import androidx.core.graphics.drawable.toBitmap
 import com.firebase.ui.auth.AuthUI
 import com.firebase.ui.auth.FirebaseAuthUIActivityResultContract
 import com.musaan0129.peakfit.R
+import androidx.compose.ui.platform.LocalResources
 
 @Composable
 private fun adaptiveIconPainterResource(@DrawableRes id: Int): Painter {
-    val res = LocalContext.current.resources
+    val res = LocalResources.current
     val theme = LocalContext.current.theme
 
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

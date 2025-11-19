@@ -1,4 +1,4 @@
-package com.musaan0129.peakfit.ui.listadventure
+package com.musaan0129.peakfit.ui.features.listadventure
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,12 +16,13 @@ import com.musaan0129.peakfit.ui.features.listadventure.Adventure
 import com.musaan0129.peakfit.ui.features.listadventure.AdventureDetailSheet
 import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureItem
+import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure.getDummyData
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListAdventureScreen() {
     var selectedAdventure by remember { mutableStateOf<Adventure?>(null) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var showSheet by remember { mutableStateOf(false) }
 

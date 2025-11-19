@@ -25,17 +25,17 @@ class MainViewModel : ViewModel(){
     val mapState = MapState(
         levelCount = maxLevel + 1, mapSize, mapSize, workerCount = 16
     ){
-        minimumScaleMode(Forced((1 / 2.0.pow(maxLevel - minLevel)).toFloat()))
+        minimumScaleMode(Forced((1 / 2.0.pow(maxLevel - minLevel))))
     }.apply {
         enableZooming()
         enableRotation()
         addLayer(tileStreamProvider)
-        scale = 2f
+        scale = 2.0
     }
 
     private fun makeProvider() = TileStreamProvider { row, col, zoomLvl ->
         try {
-            val url = URL("https://tile.openstreetmap.org/" + "$zoomLvl/$col/$row.png")
+            val url = URL("https://tile.openstreetmap.org/$zoomLvl/$col/$row.png")
             val connection = url.openConnection() as HttpURLConnection
             connection.setRequestProperty("User.Agent", "Chrome/120.0.0.0 Safari/537.36")
             connection.doInput = true

@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 class AppViewModel : ViewModel() {
     private val firebaseAuth = FirebaseAuth.getInstance()
 
-    private val _userFlow = MutableStateFlow<FirebaseUser?>(firebaseAuth.currentUser)
+    private val _userFlow = MutableStateFlow(firebaseAuth.currentUser)
     val userFlow = _userFlow.asStateFlow()
 
     init {

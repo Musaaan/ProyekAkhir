@@ -18,7 +18,7 @@ import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure.getDummyD
 @Composable
 fun ListAdventureScreen() {
     var selectedAdventure by remember { mutableStateOf<Adventure?>(null) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var showSheet by remember { mutableStateOf(false) }
 

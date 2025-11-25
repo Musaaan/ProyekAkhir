@@ -21,8 +21,40 @@ import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 @Composable
 fun GoHikeScreen(
     modifier: Modifier = Modifier,
-    onNewAdventureClicked: () -> Unit
+    onNewAdventureClicked: () -> Unit,
+    onTestAltitudeClicked: () -> Unit = {}
 ) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF1A3B2F))
+            .then(modifier)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFF1A3B2F))
+                .then(modifier)
+                .padding(horizontal = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = "Hi User, ready for a new Adventure?",
+                color = Color.White,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                lineHeight = 32.sp
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Biji Kuda pun bisa naik gunung, masa kita engga nyoba",
+                color = Color.White.copy(alpha = 0.8f),
+                textAlign = TextAlign.Center,
+                fontSize = 16.sp
+            )
+            Spacer(modifier = Modifier.height(48.dp))
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -59,6 +91,25 @@ fun GoHikeScreen(
             Icon(Icons.Default.Add, contentDescription = "New Adventure Icon")
             Spacer(Modifier.width(8.dp))
             Text("Petualangan Baru", fontSize = 16.sp)
+            Button(
+                onClick = onNewAdventureClicked,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF388E3C)
+                ),
+                contentPadding = PaddingValues(horizontal = 32.dp, vertical = 12.dp)
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "New Adventure Icon")
+                Spacer(Modifier.width(8.dp))
+                Text("New Adventure", fontSize = 16.sp)
+            }
+        }
+        TextButton(
+            onClick = onTestAltitudeClicked,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 40.dp, end = 16.dp)
+        ) {
+            Text("Test Altitude", color = Color.Yellow)
         }
     }
 }

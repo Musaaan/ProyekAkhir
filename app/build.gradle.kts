@@ -62,6 +62,7 @@ dependencies {
     implementation(libs.accompanist.permissions)
     implementation(libs.google.gms.location)
     implementation(libs.material.icons.extended)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

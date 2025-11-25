@@ -9,6 +9,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.musaan0129.peakfit.ui.features.altitude.TestAltitudeScreen
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
@@ -34,6 +35,9 @@ fun AppNavGraph(
             GoHikeScreen(
                 onNewAdventureClicked = {
                     navController.navigate(NavRoutes.NewAdventure.route)
+                },
+                onTestAltitudeClicked = {
+                    navController.navigate(NavRoutes.TestAltitude.route)
                 }
             )
         }
@@ -68,6 +72,11 @@ fun AppNavGraph(
             MapScreen(
                 xScale = x,
                 yScale = y
+            )
+        }
+        composable(route = NavRoutes.TestAltitude.route) {
+            TestAltitudeScreen(
+                onNavigateBack = { navController.popBackStack() }
             )
         }
     }

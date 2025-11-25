@@ -45,6 +45,7 @@ ovh-plrapps-mapcompose = { module = "ovh.plrapps:mapcompose", version.ref = "map
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist"}
 google-gms-location = {group = "com.google.android.gms", name = "play-services-location", version.ref = "googleGms"}
 material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

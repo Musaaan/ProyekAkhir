@@ -7,4 +7,6 @@
     <string name="login">Pilih Akun</string>
     <string name="lainnya">Opsi Lainnya</string>
     <string name="logout">Keluar</string>
+    <string name="alert">Hi Pengguna, Siap untuk petualangan baru?</string>
+    <string name="motivation">bahkan anak 4 tahun bisa naik gunung, masa kita tidak mencoba?</string>
 </resources>

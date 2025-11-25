@@ -109,7 +109,7 @@ fun PeakFitAppBar() {
                                 )
                             }
                             // GANTI IconButton kosong dengan LogoutAction
-                            LogoutAction()
+//                            LogoutAction()
                         }
                     )
                 }
@@ -161,26 +161,26 @@ private fun LogoutAction() {
     val context = LocalContext.current
     var expanded by remember { mutableStateOf(false) }
     IconButton(onClick = { expanded = true }) {
-        Icon(
-            imageVector = Icons.Filled.MoreVert,
-            contentDescription = stringResource(R.string.lainnya),
-            // SARAN: Ubah tint ke secondary agar seragam
-            tint = MaterialTheme.colorScheme.secondary
-        )
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false}
-        ) {
-            DropdownMenuItem(
-                text = {
-                    Text(text = stringResource(id = R.string.logout))
-                },
-                onClick = {
-                    expanded = false
-                    AuthUI.getInstance().signOut(context)
-                }
-            )
-        }
+//        Icon(
+//            imageVector = Icons.Filled.MoreVert,
+//            contentDescription = stringResource(R.string.lainnya),
+//            // SARAN: Ubah tint ke secondary agar seragam
+//            tint = MaterialTheme.colorScheme.secondary
+//        )
+//        DropdownMenu(
+//            expanded = expanded,
+//            onDismissRequest = { expanded = false}
+//        ) {
+//            DropdownMenuItem(
+//                text = {
+//                    Text(text = stringResource(id = R.string.logout))
+//                },
+//                onClick = {
+//                    expanded = false
+//                    AuthUI.getInstance().signOut(context)
+//                }
+//            )
+//        }
     }
 }
 

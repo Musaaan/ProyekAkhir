@@ -9,11 +9,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.musaan0129.peakfit.R
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
 @Composable
@@ -31,7 +33,7 @@ fun GoHikeScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Hi User, ready for a new Adventure?",
+            text = stringResource(R.string.alert),
             color = Color.White,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
@@ -40,7 +42,7 @@ fun GoHikeScreen(
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Biji Kuda pun bisa naik gunung, masa kita engga nyoba",
+            text = stringResource(R.string.motivation),
             color = Color.White.copy(alpha = 0.8f),
             textAlign = TextAlign.Center,
             fontSize = 16.sp
@@ -56,7 +58,7 @@ fun GoHikeScreen(
         ) {
             Icon(Icons.Default.Add, contentDescription = "New Adventure Icon")
             Spacer(Modifier.width(8.dp))
-            Text("New Adventure", fontSize = 16.sp)
+            Text("Petualangan Baru", fontSize = 16.sp)
         }
     }
 }

@@ -15,6 +15,7 @@ import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
 import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
+import com.musaan0129.peakfit.ui.features.profile.EditProfileScreen
 
 @RequiresApi(Build.VERSION_CODES.Q)
 @Composable
@@ -41,7 +42,9 @@ fun AppNavGraph(
             CaloriesScreen()
         }
         composable(route = NavRoutes.Profile.route) {
-            ProfileScreen()
+            ProfileScreen(
+                navController = navController,
+            )
         }
 
         composable(route = NavRoutes.NewAdventure.route) {
@@ -70,5 +73,9 @@ fun AppNavGraph(
                 yScale = y
             )
         }
+        composable(route = NavRoutes.EditProfile.route) {
+            EditProfileScreen(navController)
+        }
+
     }
 }

@@ -8,6 +8,10 @@ sealed class NavRoutes(val route: String) {
     data object CaloriesBurn : NavRoutes("calories_burn")
     data object Profile : NavRoutes("profile")
     data object NewAdventure : NavRoutes("new_adventure")
+    data object EditProfile : NavRoutes("edit_profile")
+
+
+
 
     object Map : NavRoutes("map?x={x}&y={y}") {
         fun pass(x: Double, y: Double): String = "map?x=$x&y=$y"

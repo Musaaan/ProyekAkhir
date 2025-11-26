@@ -41,7 +41,7 @@ val dummyMountainData = listOf(
     ProvinceGroup(
         provinceName = "West Java",
         mountains = listOf(
-            Mountain("1", "Gede", 0.53,0.52),
+            Mountain("1", "Gede", -6.9373377,107.631543),
 //            Mountain("2", "Pangrango"),
 //            Mountain("3", "Ciremai"),
 //            Mountain("4", "Papandayan")
@@ -160,8 +160,6 @@ fun NewAdventureScreen(
             ) {
                 Text(text = "Confirm Selection")
             }
-
-
         }
     }
 }

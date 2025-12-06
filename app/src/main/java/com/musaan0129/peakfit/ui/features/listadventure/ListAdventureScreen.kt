@@ -12,19 +12,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.musaan0129.peakfit.ui.features.listadventure.Adventure
-import com.musaan0129.peakfit.ui.features.listadventure.AdventureDetailSheet
-import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure
-import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureItem
-import com.musaan0129.peakfit.ui.features.listadventure.DummyAdventure.getDummyData
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListAdventureScreen() {
     var selectedAdventure by remember { mutableStateOf<Adventure?>(null) }
+
     rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var showSheet by remember { mutableStateOf(false) }
+    var showTimeDetails by remember { mutableStateOf(false) }
+
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn {
@@ -44,6 +42,15 @@ fun ListAdventureScreen() {
             AdventureDetailSheet(
                 adventure = selectedAdventure,
                 onDismiss = { showSheet = false}
+            )
+        }
+        if (showTimeDetails) {
+            AdventureDetailTime(
+                adventure = Adventure(1, "Guntur", 2500, "22 Oktober 2025", "3 jam 21 menit","43 menit","50 menit","47 menit","56 menit", 14200, 720,
+                    AdventureType.CAMP),
+                onDismiss = {
+                    showTimeDetails = false
+                }
             )
         }
     }

@@ -62,7 +62,7 @@ fun PeakFitAppBar() {
         NavItem(
             deskripsi = stringResource(R.string.calories_burn),
             icon = painterResource(R.drawable.outline_steps_24),
-            route = NavRoutes.CaloriesBurn.route
+            route = NavRoutes.CaloriesScreen.route
         ),
     )
 

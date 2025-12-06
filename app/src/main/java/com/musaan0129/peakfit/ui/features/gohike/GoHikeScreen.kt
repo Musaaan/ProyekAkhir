@@ -1,14 +1,22 @@
 package com.musaan0129.peakfit.ui.features.gohike
 
+import android.content.Context
+import android.content.Intent
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -16,7 +24,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.musaan0129.peakfit.R
+import com.musaan0129.peakfit.ui.features.calories.StepCounterService
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
+import kotlinx.coroutines.delay
 
 @Composable
 fun GoHikeScreen(
@@ -24,6 +34,18 @@ fun GoHikeScreen(
     onNewAdventureClicked: () -> Unit,
     onTestAltitudeClicked: () -> Unit = {}
 ) {
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        val intent = Intent(context, StepCounterService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.startForegroundService(intent)
+        } else {
+            context.startService(intent)
+        }
+    }
+
+
     Box(
         modifier = Modifier
             .fillMaxSize()

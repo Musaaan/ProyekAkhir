@@ -73,18 +73,22 @@ fun ListAdventureItem(adventure: Adventure, onClick: () -> Unit) {
 @Composable
 fun ListAdventureItemPreview() {
     PeakFitTheme {
-        ListAdventureItem(
+        AdventureDetailSheet(
             adventure = Adventure(
                 id = 1,
-                namaGunung = "Gunung Merbabu",
-                tanggal = "12 Oktober 2025",
-                type = AdventureType.CAMP,
-                nilaiPuncak = 0,
-                durasi = "0",
-                step = 0,
-                calories = 0
+                namaGunung = "Gunung Guntur",
+                tanggal = "22 Oktober 2025",
+                type = AdventureType.ONE_DAY,
+                nilaiPuncak = 2249,
+                durasiKeseluruhan = "6 jam 20 menit",
+                durasi1 = "6 jam 20 menit",
+                durasi2 = "6 jam 20 menit",
+                durasi3 = "6 jam 20 menit",
+                durasiPuncak = "6 jam 20 menit",
+                step = 11000,
+                calories = 950
             ),
-            onClick = {}
+            onDismiss = {}
         )
     }
 }

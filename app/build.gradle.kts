@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.material.icons.extended)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.firebase.firestore.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

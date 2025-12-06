@@ -5,7 +5,7 @@ sealed class NavRoutes(val route: String) {
 
     data object WellcomeScreen : NavRoutes("WelcomeScreen")
     data object GoHike : NavRoutes("go_hike")
-    data object CaloriesBurn : NavRoutes("calories_burn")
+    data object CaloriesScreen : NavRoutes("CaloriesScreen")
     data object Profile : NavRoutes("profile")
     data object NewAdventure : NavRoutes("new_adventure")
     data object EditProfile : NavRoutes("edit_profile")

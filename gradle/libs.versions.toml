@@ -49,6 +49,7 @@ google-gms-location = {group = "com.google.android.gms", name = "play-services-l
 material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
+firebase-firestore-ktx = { module = "com.google.firebase:firebase-firestore", version.ref = "firebaseFirestoreKtx"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

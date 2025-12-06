@@ -9,14 +9,14 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.musaan0129.peakfit.ui.features.altitude.TestAltitudeScreen
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
+import com.musaan0129.peakfit.ui.features.altitude.TestAltitudeScreen
 import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
-import com.musaan0129.peakfit.ui.features.map.MapScreen
-import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
+import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.profile.EditProfileScreen
+import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 
 @RequiresApi(Build.VERSION_CODES.Q)
 @Composable
@@ -42,7 +42,7 @@ fun AppNavGraph(
                 }
             )
         }
-        composable(route = NavRoutes.CaloriesBurn.route) {
+        composable(route = NavRoutes.CaloriesScreen.route) {
             CaloriesScreen()
         }
         composable(route = NavRoutes.Profile.route) {

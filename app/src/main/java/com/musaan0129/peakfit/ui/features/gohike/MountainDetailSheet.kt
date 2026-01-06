@@ -5,8 +5,10 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.musaan0129.peakfit.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,9 +48,9 @@ fun MountainDetailSheet(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                // Deskripsi Bahasa Indonesia
                 Text(
-                    text = "Gunung ${mountain.name} adalah destinasi populer di $provinceName. " +
-                            "Pilih mode pendakian Anda di bawah ini.",
+                    text = "${stringResource(R.string.mountain_desc_prefix)} ${mountain.name} ${stringResource(R.string.mountain_desc_suffix)}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -67,7 +69,7 @@ fun MountainDetailSheet(
                             .weight(1f)
                             .height(50.dp)
                     ) {
-                        Text(text = "Tektok (PP)")
+                        Text(text = stringResource(R.string.tektok_btn))
                     }
 
                     // Tombol Kanan: Kamping
@@ -77,7 +79,7 @@ fun MountainDetailSheet(
                             .weight(1f)
                             .height(50.dp)
                     ) {
-                        Text(text = "Kamping")
+                        Text(text = stringResource(R.string.camping_btn))
                     }
                 }
             }

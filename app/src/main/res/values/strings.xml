@@ -1,19 +1,28 @@
 <resources>
     <string name="app_name">PeakFit</string>
-    <string name="list_adventure">My Adventuree</string>
-    <string name="go_hike">Go Hike</string>
-    <string name="calories_burn">Calories Burn</string>
-    <string name="login_intro">Hi Pengguna, Siap untuk petualangan baru?\n Silahkan masuk dengan akun Google</string>
+    <string name="list_adventure">Petualangan Saya</string>
+    <string name="go_hike">Mulai Mendaki</string>
+    <string name="calories_burn">Kalori</string>
+
+    <string name="login_intro">Hi Pendaki, Siap untuk puncak baru?\n Silahkan masuk dengan akun Google</string>
     <string name="login">Pilih Akun</string>
     <string name="lainnya">Opsi Lainnya</string>
     <string name="logout">Keluar</string>
-    <string name="alert">Hi Pengguna, Siap untuk petualangan baru?</string>
-    <string name="motivation">bahkan anak 4 tahun bisa naik gunung, masa kita tidak mencoba?</string>
-    <string name="equipment_title">Perlengkapan</string>
+    <string name="alert">Hi Pendaki, Siap menanjak hari ini?</string>
+    <string name="motivation">Gunung tidak akan lari, tapi waktu terus berjalan. Yuk mulai!</string>
+
+    <string name="equipment_title">Cek Perlengkapan</string>
     <string name="back_content_desc">Kembali</string>
     <string name="start_adventure_btn">Mulai Pendakian</string>
     <string name="default_hike_name">Pendakian</string>
-    <string name="equipment_instruction">Pastikan semua perlengkapan esensial terbawa.</string>
-    <string name="equipment_essential_title">Perlengkapan Esensial (Wajib)</string>
-    <string name="equipment_optional_title">Perlengkapan Opsional</string>
+    <string name="equipment_instruction">Cek kembali barang bawaanmu demi keselamatan.</string>
+    <string name="equipment_essential_title">Barang Wajib (Safety First)</string>
+    <string name="equipment_optional_title">Barang Tambahan (Opsional)</string>
+
+    <string name="select_destination_title">Pilih Tujuan</string>
+    <string name="destinations_available">destinasi tersedia</string>
+    <string name="tektok_btn">Tektok (PP)</string>
+    <string name="camping_btn">Kamping</string>
+    <string name="mountain_desc_prefix">Gunung</string>
+    <string name="mountain_desc_suffix">adalah favorit pendaki. Pilih mode pendakian:</string>
 </resources>

@@ -142,9 +142,6 @@ fun NewAdventureScreen(
                 }
             }
 
-            // <--- PERUBAHAN 4: Tombol Button 'Confirm Selection' DIHAPUS
-
-            // <--- PERUBAHAN 5: Tambahkan Logika BottomSheet
             if (showSheet && selectedMountain != null) {
                 MountainDetailSheet(
                     mountain = selectedMountain,
@@ -155,15 +152,21 @@ fun NewAdventureScreen(
                     },
                     onCampingClick = {
                         showSheet = false
-                        // Navigasi ke Halaman Checklist Perlengkapan
                         navController.navigate(
                             NavRoutes.HikingEquipment.route + "/${selectedMountain?.id}/${selectedMountain?.name}"
                         )
                     },
+                    // BAGIAN TEKTOK (Update ini)
                     onTektokClick = {
                         showSheet = false
-                        // Navigasi Tektok (Sementara Toast aja)
-                        Toast.makeText(context, "Mode Tektok dipilih (Map Skip)", Toast.LENGTH_SHORT).show()
+
+                        // TODO: ISAN, NANTI GANTI BAGIAN INI KE NAVIGASI PETA (MAP)
+                        // Sekarang yang ini lagi arahin ke Sensor dulu biar ga error pas ditest.
+                        Toast.makeText(context, "Membuka Mode Tracking...", Toast.LENGTH_SHORT).show()
+
+                        navController.navigate(NavRoutes.TestAltitude.route) {
+                            popUpTo(NavRoutes.GoHike.route)
+                        }
                     }
                 )
             }

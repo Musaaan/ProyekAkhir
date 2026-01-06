@@ -9,4 +9,11 @@
     <string name="logout">Keluar</string>
     <string name="alert">Hi Pengguna, Siap untuk petualangan baru?</string>
     <string name="motivation">bahkan anak 4 tahun bisa naik gunung, masa kita tidak mencoba?</string>
+    <string name="equipment_title">Perlengkapan</string>
+    <string name="back_content_desc">Kembali</string>
+    <string name="start_adventure_btn">Mulai Pendakian</string>
+    <string name="default_hike_name">Pendakian</string>
+    <string name="equipment_instruction">Pastikan semua perlengkapan esensial terbawa.</string>
+    <string name="equipment_essential_title">Perlengkapan Esensial (Wajib)</string>
+    <string name="equipment_optional_title">Perlengkapan Opsional</string>
 </resources>

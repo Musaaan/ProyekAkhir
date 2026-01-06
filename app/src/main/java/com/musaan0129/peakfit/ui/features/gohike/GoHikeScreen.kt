@@ -18,7 +18,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -39,7 +38,6 @@ import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 fun GoHikeScreen(
     modifier: Modifier = Modifier,
     onNewAdventureClicked: () -> Unit,
-    onTestAltitudeClicked: () -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -96,14 +94,6 @@ fun GoHikeScreen(
                 Spacer(Modifier.width(8.dp))
                 Text("Petualangan Baru", fontSize = 16.sp)
             }
-        }
-        TextButton(
-            onClick = onTestAltitudeClicked,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 40.dp, end = 16.dp)
-        ) {
-            Text("Test Altitude", color = Color.Yellow)
         }
     }
 }

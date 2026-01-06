@@ -121,7 +121,7 @@ fun HikingEquipmentScreen(
 
 @Composable
 fun EquipmentCheckItem(
-    item: com.musaan0129.peakfit.ui.features.equipment.EquipmentItem,
+    item: EquipmentItem,
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(

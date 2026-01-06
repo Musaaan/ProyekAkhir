@@ -39,9 +39,6 @@ fun AppNavGraph(
             GoHikeScreen(
                 onNewAdventureClicked = {
                     navController.navigate(NavRoutes.NewAdventure.route)
-                },
-                onTestAltitudeClicked = {
-                    navController.navigate(NavRoutes.TestAltitude.route)
                 }
             )
         }

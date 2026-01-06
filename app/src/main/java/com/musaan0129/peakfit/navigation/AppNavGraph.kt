@@ -4,23 +4,24 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
-import com.musaan0129.peakfit.ui.features.map.MapScreen
-import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
+import com.musaan0129.peakfit.ui.features.map.MapScreen
+import com.musaan0129.peakfit.ui.features.map.MainViewModel
+import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 
 @RequiresApi(Build.VERSION_CODES.Q)
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: MainViewModel = viewModel()
 ) {
     NavHost(
         navController = navController,
@@ -30,6 +31,7 @@ fun AppNavGraph(
         composable(route = NavRoutes.ListAdventure.route) {
             ListAdventureScreen()
         }
+
         composable(route = NavRoutes.GoHike.route) {
             GoHikeScreen(
                 onNewAdventureClicked = {
@@ -37,37 +39,28 @@ fun AppNavGraph(
                 }
             )
         }
+
         composable(route = NavRoutes.CaloriesBurn.route) {
             CaloriesScreen()
         }
+
         composable(route = NavRoutes.Profile.route) {
             ProfileScreen()
         }
 
         composable(route = NavRoutes.NewAdventure.route) {
             NewAdventureScreen(
+                viewModel = viewModel,
                 onNavigateBack = { navController.popBackStack() },
-                onSelectMountain = { mountain ->
-                    navController.navigate(
-                        NavRoutes.Map.pass(mountain.xScale, mountain.yScale)
-                    )
+                onMapReadyToOpen = {
+                    navController.navigate(NavRoutes.Map.route)
                 }
             )
         }
 
-        composable(
-            route = NavRoutes.Map.route,
-            arguments = listOf(
-                navArgument("x") { type = NavType.FloatType },
-                navArgument("y") { type = NavType.FloatType }
-            )
-        ) { backStackEntry ->
-            val x = backStackEntry.arguments?.getFloat("x")!!.toDouble()
-            val y = backStackEntry.arguments?.getFloat("y")!!.toDouble()
-
+        composable(route = NavRoutes.Map.route) {
             MapScreen(
-                xScale = x,
-                yScale = y
+                viewModel = viewModel
             )
         }
     }

@@ -25,7 +25,7 @@ fun CaloriesScreen(viewModel: StepCounterViewModel = viewModel()) {
 
     val steps by viewModel.steps.collectAsState()
     val calories by viewModel.calories.collectAsState()
-    val isTracking by viewModel.isTracking.collectAsState() // ✅ tambahkan di ViewModel
+    val isTracking by viewModel.isTracking.collectAsState()
 
     Column(
         modifier = Modifier

@@ -5,21 +5,22 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.altitude.TestAltitudeScreen
+import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.equipment.HikingEquipmentScreen
+import com.musaan0129.peakfit.ui.features.gohike.AdventureViewModel
 import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
-import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.map.MainViewModel
+import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.profile.AppViewModel
 import com.musaan0129.peakfit.ui.features.profile.EditProfileScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
@@ -29,17 +30,13 @@ import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 fun AppNavGraph(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    viewModel: MainViewModel = viewModel() // Parameter ini bernama 'viewModel'
+    mainViewModel: MainViewModel = viewModel()
 ) {
     NavHost(
         navController = navController,
         startDestination = NavRoutes.GoHike.route,
         modifier = modifier
     ) {
-        composable(route = NavRoutes.ListAdventure.route) {
-            ListAdventureScreen()
-        }
-
         composable(route = NavRoutes.GoHike.route) {
             GoHikeScreen(
                 onNewAdventureClicked = {
@@ -48,47 +45,30 @@ fun AppNavGraph(
             )
         }
 
-        composable(route = NavRoutes.CaloriesScreen.route) {
-            CaloriesScreen()
-        }
-
-        composable(route = NavRoutes.Profile.route) {
-            val viewModel: AppViewModel = viewModel()
-
-            ProfileScreen(
-                navController = navController,
-                appViewModel = viewModel
-            )
-        }
-
         composable(route = NavRoutes.NewAdventure.route) {
             NewAdventureScreen(
-                viewModel = viewModel,
+                viewModel = mainViewModel,
                 onNavigateBack = { navController.popBackStack() },
-                        onMapReadyToOpen = {
-                    navController.navigate(NavRoutes.Map.route)
-                }
+                onMountainSelected = { mountainId, mountainName ->
+                    navController.navigate(NavRoutes.HikingEquipment.route + "/$mountainId/$mountainName")
+                },
             )
         }
 
         composable(route = NavRoutes.Map.route) {
-            MapScreen(
-                viewModel = viewModel,
+            val adventureViewModel: AdventureViewModel = viewModel()
 
+            MapScreen(
+                viewModel = mainViewModel,
+                adventureViewModel = adventureViewModel,
                 onFinished = {
                     navController.navigate(NavRoutes.ListAdventure.route) {
-                        popUpTo(NavRoutes.Map.route) { inclusive = true }
+                        popUpTo(NavRoutes.GoHike.route) {
+                            inclusive = false
+                        }
+                        launchSingleTop = true
                     }
                 }
-            )
-        }
-        composable(route = NavRoutes.EditProfile.route) {
-            EditProfileScreen(navController)
-        }
-
-        composable(route = NavRoutes.TestAltitude.route) {
-            TestAltitudeScreen(
-                onNavigateBack = { navController.popBackStack() }
             )
         }
 
@@ -108,11 +88,37 @@ fun AppNavGraph(
                 mountainName = mountainName,
                 onNavigateBack = { navController.popBackStack() },
                 onStartAdventure = {
-                    Toast.makeText(context, "Pendakian Dimulai! Safe Trekking.", Toast.LENGTH_LONG).show()
-
-                    navController.navigate(NavRoutes.TestAltitude.route) { popUpTo(NavRoutes.GoHike.route)
+                    Toast.makeText(context, "Persiapan Selesai! Selamat Mendaki.", Toast.LENGTH_SHORT).show()
+                    navController.navigate(NavRoutes.Map.route) {
+                        popUpTo(NavRoutes.GoHike.route) { inclusive = false }
                     }
                 }
+            )
+        }
+
+        composable(route = NavRoutes.ListAdventure.route) {
+            ListAdventureScreen()
+        }
+
+        composable(route = NavRoutes.CaloriesScreen.route) {
+            CaloriesScreen()
+        }
+
+        composable(route = NavRoutes.Profile.route) {
+            val appViewModel: AppViewModel = viewModel()
+            ProfileScreen(
+                navController = navController,
+                appViewModel = appViewModel
+            )
+        }
+
+        composable(route = NavRoutes.EditProfile.route) {
+            EditProfileScreen(navController)
+        }
+
+        composable(route = NavRoutes.TestAltitude.route) {
+            TestAltitudeScreen(
+                onNavigateBack = { navController.popBackStack() }
             )
         }
     }

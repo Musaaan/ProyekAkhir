@@ -20,6 +20,7 @@ import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
 import com.musaan0129.peakfit.ui.features.map.MapScreen
 import com.musaan0129.peakfit.ui.features.map.MainViewModel
+import com.musaan0129.peakfit.ui.features.profile.AppViewModel
 import com.musaan0129.peakfit.ui.features.profile.EditProfileScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 
@@ -52,9 +53,11 @@ fun AppNavGraph(
         }
 
         composable(route = NavRoutes.Profile.route) {
+            val viewModel: AppViewModel = viewModel()
+
             ProfileScreen(
-                navController = TODO(),
-                appViewModel = TODO()
+                navController = navController,
+                appViewModel = viewModel
             )
         }
 
@@ -105,13 +108,9 @@ fun AppNavGraph(
                 mountainName = mountainName,
                 onNavigateBack = { navController.popBackStack() },
                 onStartAdventure = {
-                    // AKSI SAAT TOMBOL MULAI DIKLIK
                     Toast.makeText(context, "Pendakian Dimulai! Safe Trekking.", Toast.LENGTH_LONG).show()
 
-                    // Pindah ke Layar Sensor (TestAltitude) seolah-olah mode aktif
-                    navController.navigate(NavRoutes.TestAltitude.route) {
-                        // Hapus history agar user tidak bisa back ke checklist
-                        popUpTo(NavRoutes.GoHike.route)
+                    navController.navigate(NavRoutes.TestAltitude.route) { popUpTo(NavRoutes.GoHike.route)
                     }
                 }
             )

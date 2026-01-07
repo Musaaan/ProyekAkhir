@@ -17,9 +17,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,45 +43,56 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
 import com.firebase.ui.auth.AuthUI
 import com.google.firebase.auth.FirebaseAuth
 import com.musaan0129.peakfit.navigation.NavRoutes
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-// Pastikan import AppViewModel ada di sini sesuai package Anda
-// import com.musaan0129.peakfit.ui.AppViewModel
 
 @Composable
 fun ProfileScreen(
     navController: NavHostController,
-    appViewModel: AppViewModel = viewModel() // Pastikan AppViewModel sudah didefinisikan
+    appViewModel: AppViewModel = viewModel()
 ) {
-    // 1. Logic & Data
     val context = LocalContext.current
-    val stats by appViewModel.userStats.collectAsState() // Mengambil data statistik realtime
+    val stats by appViewModel.userStats.collectAsState()
 
     val currentUser = FirebaseAuth.getInstance().currentUser
     val name = currentUser?.displayName ?: "Pengguna"
     val email = currentUser?.email ?: "-"
     val photoUrl = currentUser?.photoUrl
 
-    // Format data statistik (Mengambil dari map 'stats', default ke 0 atau - jika null)
     val totalDistance = stats["totalDistance"]?.toString() ?: "0"
     val totalHikes = stats["totalHikes"]?.toString() ?: "0"
     val tier = stats["tier"]?.toString() ?: "Pemula"
 
-    // 2. UI Layout
+    val joinDate = remember(currentUser) {
+        val timestamp = currentUser?.metadata?.creationTimestamp
+        if (timestamp != null) {
+            val date = Date(timestamp)
+            // Format: "DD MMMM YYYY"
+            val formatter = SimpleDateFormat("dd MMMM yyyy", Locale("id", "ID"))
+            formatter.format(date)
+        } else {
+            "-"
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF4F4F8)) // Warna background abu muda
+            .background(Color(0xFFF4F4F8))
             .padding(16.dp)
     ) {
-        // --- APP BAR ---
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -89,7 +101,7 @@ fun ProfileScreen(
         ) {
             IconButton(onClick = { navController.popBackStack() }) {
                 Icon(
-                    imageVector = Icons.Default.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Back",
                     modifier = Modifier.size(28.dp)
                 )
@@ -102,7 +114,6 @@ fun ProfileScreen(
             )
         }
 
-        // --- USER CARD (Foto & Nama) ---
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -127,7 +138,6 @@ fun ProfileScreen(
                     Text(name, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Text(email, fontSize = 14.sp, color = Color.Gray)
 
-                    // Chip Tier sederhana
                     Spacer(modifier = Modifier.height(4.dp))
                     Box(
                         modifier = Modifier
@@ -143,8 +153,6 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // --- STATISTIC CARDS ROW ---
-        // Menampilkan data dinamis dari ViewModel di sini
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -166,20 +174,18 @@ fun ProfileScreen(
             StatCard(
                 icon = Icons.Default.LocalFireDepartment,
                 title = "Kalori",
-                value = "---" // Bisa diganti jika ada data kalori di stats
+                value = "---"
             )
         }
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // --- DETAIL PROFILE & EDIT ---
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White)
         ) {
             Column(modifier = Modifier.padding(20.dp).fillMaxWidth()) {
-                // Header Details
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -191,7 +197,7 @@ fun ProfileScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .background(Color(0xFFE3F2FD))
-                            .clickable { /* Tambahkan navigasi edit profile di sini */ }
+                            .clickable { navController.navigate(NavRoutes.EditProfile.route) }
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Text("Edit", color = Color(0xFF1976D2), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -200,19 +206,17 @@ fun ProfileScreen(
 
                 DetailItem(Icons.Default.Person, "Nama Lengkap", name)
                 DetailItem(Icons.Default.Email, "Email", email)
-                DetailItem(Icons.Default.DateRange, "Mendaki sejak", "Januari 2025") // Hardcoded atau ambil dari creationTimestamp
+                DetailItem(Icons.Default.DateRange, "Mendaki sejak", joinDate)
                 DetailItem(Icons.AutoMirrored.Filled.TrendingUp, "Status", tier)
             }
         }
 
-        Spacer(modifier = Modifier.weight(1f)) // Dorong tombol logout ke bawah
+        Spacer(modifier = Modifier.weight(1f))
 
-        // --- LOGOUT BUTTON ---
         Button(
             onClick = {
                 AuthUI.getInstance().signOut(context).addOnCompleteListener {
-                    // Reset navigasi ke halaman login/awal setelah logout
-                    // navController.navigate("login_route") { popUpTo(0) }
+
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
@@ -224,7 +228,6 @@ fun ProfileScreen(
     }
 }
 
-// --- KOMPONEN PENDUKUNG ---
 
 @Composable
 fun StatCard(
@@ -238,7 +241,7 @@ fun StatCard(
         colors = CardDefaults.cardColors(containerColor = Color.White),
         modifier = Modifier
             .width(110.dp)
-            .aspectRatio(1f) // Membuat kotak persegi
+            .aspectRatio(1f)
             .let {
                 if (onClick != null) it.clickable { onClick() } else it
             }
@@ -271,20 +274,18 @@ fun DetailItem(icon: ImageVector, title: String, value: String) {
     }
 }
 
-// Placeholder untuk AppViewModel agar kode tidak merah saat di-copy
-// Hapus class ini jika Anda sudah punya file AppViewModel sendiri
+
 class AppViewModel : androidx.lifecycle.ViewModel() {
-    // Simulasi data
     val userStats = kotlinx.coroutines.flow.MutableStateFlow(
         mapOf("totalDistance" to 12.5, "totalHikes" to 5, "tier" to "Expert")
     )
 }
 
-//@Preview(showBackground = true, name = "Profile Screen Preview")
-//@Composable
-//fun ProfileScreenPreview() {
-//    ProfileScreen(
-//        navController = rememberNavController(),
-//        appViewModel = AppViewModel()
-//    )
-//}
+@Preview(showBackground = true, name = "Profile Screen Preview")
+@Composable
+fun ProfileScreenPreview() {
+    ProfileScreen(
+        navController = rememberNavController(),
+        appViewModel = viewModel()
+    )
+}

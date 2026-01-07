@@ -20,41 +20,12 @@ import androidx.navigation.compose.rememberNavController
 import com.musaan0129.peakfit.navigation.NavRoutes
 import com.musaan0129.peakfit.ui.theme.PeakFitTheme
 
-// --- BAGIAN 1: DATA CLASS & DUMMY DATA (TETAP SAMA) ---
-// (Pastikan Mountain & ProvinceGroup sudah ada, atau definisikan di sini jika belum)
-
-// Jika class Mountain & ProvinceGroup ada di file lain, hapus definisi ini.
-// Jika belum ada, biarkan di sini.
-// data class Mountain(...)
-// data class ProvinceGroup(...)
-
+// --- DATA DUMMY (HANYA GUNUNG GEDE) ---
 val dummyMountainData = listOf(
     ProvinceGroup(
-        provinceName = "West Java",
+        provinceName = "Jawa Barat",
         mountains = listOf(
-            Mountain("1", "Gede", 0.53,0.52),
-//            Mountain("2", "Pangrango"),
-//            Mountain("3", "Ciremai"),
-//            Mountain("4", "Papandayan")
-        )
-    ),
-    ProvinceGroup(
-        provinceName = "Central Java",
-        mountains = listOf(
-//            Mountain("5", "Merbabu"),
-//            Mountain("6", "Slamet"),
-//            Mountain("7", "Sindoro"),
-//            Mountain("8", "Sumbing")
-        )
-    ),
-    ProvinceGroup(
-        provinceName = "East Java",
-        mountains = listOf(
-//            Mountain("9", "Semeru"),
-//            Mountain("10", "Argopuro"),
-//            Mountain("11", "Arjuno"),
-//            Mountain("12", "Welirang"),
-//            Mountain("13", "Raung")
+            Mountain("1", "Gede", -6.78, 106.98)
         )
     )
 )
@@ -64,20 +35,23 @@ val dummyMountainData = listOf(
 fun NewAdventureScreen(
     modifier: Modifier = Modifier,
     onNavigateBack: () -> Unit,
-    navController: NavController // <--- PERUBAHAN 1: Tambah parameter ini
+    navController: NavController
 ) {
     val context = LocalContext.current
-    var selectedMountain by remember { mutableStateOf<Mountain?>(null) }
 
-    // <--- PERUBAHAN 2: Tambah variabel state baru
+    // State Selection
+    var selectedMountain by remember { mutableStateOf<Mountain?>(null) }
     var selectedProvinceName by remember { mutableStateOf<String?>(null) }
     var showSheet by remember { mutableStateOf(false) }
+
+    // Hitung total gunung secara otomatis (Hasilnya pasti 1)
+    val totalDestinations = remember { dummyMountainData.sumOf { it.mountains.size } }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text("Select Destination") },
+                title = { Text("Pilih Destinasi") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
@@ -100,48 +74,55 @@ fun NewAdventureScreen(
                     .padding(horizontal = 16.dp),
                 contentPadding = PaddingValues(bottom = 20.dp)
             ) {
+                // TEXT JUMLAH DESTINASI
                 item {
                     Text(
-                        text = "13 destinations available in Indonesia",
-                        modifier = Modifier.padding(vertical = 8.dp)
+                        text = "$totalDestinations destinasi tersedia di Indonesia",
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 14.sp
                     )
                 }
+
+                // LIST GUNUNG
                 dummyMountainData.forEach { provinceGroup ->
                     stickyHeader {
                         Text(
                             text = provinceGroup.provinceName,
-                            fontSize = 20.sp,
+                            fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(MaterialTheme.colorScheme.background)
-                                .padding(vertical = 8.dp)
+                                .padding(vertical = 12.dp)
                         )
                     }
                     item {
                         FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             provinceGroup.mountains.forEach { mountain ->
                                 val isSelected = selectedMountain == mountain
                                 FilterChip(
                                     selected = isSelected,
-                                    // <--- PERUBAHAN 3: Update logika onClick
                                     onClick = {
                                         selectedMountain = mountain
                                         selectedProvinceName = provinceGroup.provinceName
-                                        showSheet = true // Munculkan BottomSheet
+                                        showSheet = true
                                     },
                                     label = { Text(mountain.name) }
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
 
+            // BOTTOM SHEET
             if (showSheet && selectedMountain != null) {
                 MountainDetailSheet(
                     mountain = selectedMountain,
@@ -156,12 +137,11 @@ fun NewAdventureScreen(
                             NavRoutes.HikingEquipment.route + "/${selectedMountain?.id}/${selectedMountain?.name}"
                         )
                     },
-                    // BAGIAN TEKTOK (Update ini)
+                    // BAGIAN TEKTOK
                     onTektokClick = {
                         showSheet = false
 
                         // TODO: ISAN, NANTI GANTI BAGIAN INI KE NAVIGASI PETA (MAP)
-                        // Sekarang yang ini lagi arahin ke Sensor dulu biar ga error pas ditest.
                         Toast.makeText(context, "Membuka Mode Tracking...", Toast.LENGTH_SHORT).show()
 
                         navController.navigate(NavRoutes.TestAltitude.route) {

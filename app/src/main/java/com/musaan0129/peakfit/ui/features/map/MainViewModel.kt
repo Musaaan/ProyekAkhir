@@ -122,7 +122,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             distanceMeters = distance,
             caloriesBurned = calories,
             peakElevation = mountain.elevation,
-            type = AdventureType.TEKTOK
+            type = AdventureType.HIKING
         )
 
         saveActivityToFirebase(adventureData)

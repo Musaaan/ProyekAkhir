@@ -4,33 +4,20 @@ import android.Manifest
 import android.os.Looper
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
@@ -39,13 +26,10 @@ import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
-import com.musaan0129.peakfit.ui.features.gohike.Coordinate
+import com.musaan0129.peakfit.ui.features.gohike.AdventureViewModel
+import com.musaan0129.peakfit.util.LocationUtils
 import kotlinx.coroutines.launch
-import ovh.plrapps.mapcompose.api.addLayer
-import ovh.plrapps.mapcompose.api.addMarker
-import ovh.plrapps.mapcompose.api.hasMarker
-import ovh.plrapps.mapcompose.api.moveMarker
-import ovh.plrapps.mapcompose.api.scrollTo
+import ovh.plrapps.mapcompose.api.*
 import ovh.plrapps.mapcompose.core.TileStreamProvider
 import ovh.plrapps.mapcompose.ui.MapUI
 import ovh.plrapps.mapcompose.ui.state.MapState
@@ -54,20 +38,27 @@ import ovh.plrapps.mapcompose.ui.state.MapState
 @Composable
 fun MapScreen(
     viewModel: MainViewModel,
+    adventureViewModel: AdventureViewModel,
     modifier: Modifier = Modifier,
-    onFinished: () -> Unit // Callback navigasi
+    onFinished: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
+    // Helper Lokasi
+    val locationUtils = remember { LocationUtils(context) }
+
+    // State
     val mapUiState by viewModel.mapUiState.collectAsState()
-    val isTracking by viewModel.isTracking.collectAsState()
+    val isTracking by viewModel.isTracking.collectAsState() // Tracking Peta (Path)
     val userPath by viewModel.userPath.collectAsState()
     val currentLocation by viewModel.currentLocation.collectAsState()
 
+    // Permission
     val locationPermissionState = rememberPermissionState(Manifest.permission.ACCESS_FINE_LOCATION)
     val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
 
+    // 1. Logic Update Lokasi Dasar untuk Map Marker
     DisposableEffect(Unit) {
         if (!locationPermissionState.status.isGranted) {
             locationPermissionState.launchPermissionRequest()
@@ -106,10 +97,7 @@ fun MapScreen(
                         connection.setRequestProperty("User-Agent", "PeakFitApp/1.0 (Android)")
                         connection.connect()
                         connection.inputStream
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                        null
-                    }
+                    } catch (e: Exception) { null }
                 })
             }
         }
@@ -123,11 +111,7 @@ fun MapScreen(
                 val pointId = "path_dot_$index"
                 if (!mapState.hasMarker(pointId)) {
                     mapState.addMarker(pointId, coord.xScale, coord.yScale) {
-                        Box(
-                            modifier = Modifier
-                                .size(6.dp)
-                                .background(Color.Blue, CircleShape)
-                        )
+                        Box(modifier = Modifier.size(6.dp).background(Color.Blue, CircleShape))
                     }
                 }
             }
@@ -146,8 +130,47 @@ fun MapScreen(
         }
 
         Box(modifier = modifier.fillMaxSize()) {
+            // LAYER 1: PETA
             MapUI(modifier = Modifier.fillMaxSize(), state = mapState)
 
+            // LAYER 2: ALTITUDE & GAIN OVERLAY
+            if (isTracking) {
+                Card(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 50.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.9f)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "KETINGGIAN",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Gray
+                        )
+                        Text(
+                            text = adventureViewModel.currentAltitude,
+                            fontSize = 28.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                        Text(
+                            text = "Elevation Gain: +${String.format("%.0f", adventureViewModel.currentElevationGain)}m",
+                            fontSize = 14.sp,
+                            color = Color(0xFF2E7D32), // Hijau
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
+            // LAYER 3: KONTROL BAWAH
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -156,48 +179,65 @@ fun MapScreen(
             ) {
                 Button(
                     onClick = {
-                        scope.launch {
-                            mapState.scrollTo(x=-6.9097,y=107.6303, 1.0)
-                        }
+                        scope.launch { mapState.scrollTo(x = -6.9097, y = 107.6303, 1.0) }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Blue),
                     modifier = Modifier.padding(bottom = 8.dp)
                 ) {
                     Icon(Icons.Default.Navigation, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Lihat Lokasi Gunung")
+                    Text("Lokasi Awal")
                 }
 
                 Button(
                     onClick = {
                         if (isTracking) {
+                            // STOP
                             viewModel.stopTracking()
+                            adventureViewModel.stopAdventure()
                             onFinished()
                         } else {
-                            viewModel.startTracking()
+                            // START
+                            if (locationPermissionState.status.isGranted) {
+                                viewModel.startTracking()
+                                // Mulai menghitung Altitude & Gain, serta buat Document di Firebase
+                                adventureViewModel.startAdventure(
+                                    locationUtils,
+                                    mountainId = "mt_custom", // Bisa diganti dinamis
+                                    mountainName = "Pendakian Peta"
+                                )
+                            } else {
+                                locationPermissionState.launchPermissionRequest()
+                            }
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (isTracking) Color.Red else Color(0xFF388E3C)
-                    )
+                    ),
+                    modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
-                    Text(if (isTracking) "SELESAI" else "MULAI MENDAKI")
+                    Text(
+                        text = if (isTracking) "SELESAI MENDAKI" else "MULAI MENDAKI",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
+                    )
                 }
             }
 
+            // Indikator REC
             if (isTracking) {
                 Surface(
                     modifier = Modifier.align(Alignment.TopEnd).padding(16.dp),
-                    color = Color.Red.copy(alpha = 0.8f),
+                    color = Color.Red,
                     shape = CircleShape
                 ) {
-                    Text("REC", color = Color.White, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                    Text("REC", color = Color.White, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
     } else {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("Memuat Peta...")
+            CircularProgressIndicator()
         }
     }
 }

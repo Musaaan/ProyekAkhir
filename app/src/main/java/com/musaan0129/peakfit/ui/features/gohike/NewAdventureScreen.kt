@@ -19,16 +19,10 @@ import com.musaan0129.peakfit.ui.features.map.MapUiState
 fun NewAdventureScreen(
     viewModel: MainViewModel,
     onNavigateBack: () -> Unit,
-    onMapReadyToOpen: () -> Unit
+    onMountainSelected: (String, String) -> Unit
 ) {
     val mountains by viewModel.mountains.collectAsState()
     val mapState by viewModel.mapUiState.collectAsState()
-
-    LaunchedEffect(mapState) {
-        if (mapState is MapUiState.Ready) {
-            onMapReadyToOpen()
-        }
-    }
 
     Scaffold(
         topBar = {
@@ -47,36 +41,29 @@ fun NewAdventureScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            if (mapState is MapUiState.Loading) {
-                Column(
-                    modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    CircularProgressIndicator()
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text("Menyiapkan Peta Offline...", style = MaterialTheme.typography.bodyLarge)
-                }
-            } else {
-                LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    items(mountains) { mountain ->
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
-                                .clickable {
-                                    viewModel.selectAndLoadMountain(mountain)
-                                },
-                            elevation = CardDefaults.cardElevation(4.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                        ) {
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = mountain.name,
-                                    style = MaterialTheme.typography.titleLarge,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(text = "Provinsi: ${mountain.province}")
-                            }
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                items(mountains) { mountain ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                            .clickable {
+                                // 1. Set data di ViewModel (agar map siap nanti)
+                                viewModel.selectAndLoadMountain(mountain)
+
+                                // 2. NAVIGASI KE CHECKLIST EQUIPMENT
+                                onMountainSelected(mountain.id, mountain.name)
+                            },
+                        elevation = CardDefaults.cardElevation(4.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                text = mountain.name,
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(text = "Provinsi: ${mountain.province}")
                         }
                     }
                 }

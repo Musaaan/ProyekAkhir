@@ -1,7 +1,5 @@
 package com.musaan0129.peakfit.ui.features.listadventure
 
-import java.util.UUID
-
 data class Adventure(
     val id: String = "",
     val mountainId: String = "",
@@ -14,11 +12,12 @@ data class Adventure(
     val peakElevation: Int = 0,
     val elevationGain: Int = 0,
 
-    val type: AdventureType = AdventureType.TEKTOK,
+    val type: AdventureType = AdventureType.HIKING,
     val photoUrl: String? = null
 )
 
 enum class AdventureType {
     CAMPING,
+    HIKING,
     TEKTOK
 }

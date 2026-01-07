@@ -55,8 +55,7 @@ import ovh.plrapps.mapcompose.ui.state.MapState
 fun MapScreen(
     viewModel: MainViewModel,
     modifier: Modifier = Modifier,
-    // 1. PARAMETER BARU: Callback agar NavGraph tahu kapan harus pindah halaman
-    onFinished: () -> Unit
+    onFinished: () -> Unit // Callback navigasi
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -93,48 +92,35 @@ fun MapScreen(
     if (mapUiState is MapUiState.Ready) {
         val readyState = mapUiState as MapUiState.Ready
 
-//        val mapState = remember(readyState.path) {
-//            MapState(
-//                levelCount = 20,
-//                fullWidth = 256 * (1 shl 20),
-//                fullHeight = 256 * (1 shl 20)
-//            ).apply {
-//                val source = MBTilesSource(readyState.path)
-//                addLayer(TileStreamProvider { row, col, zoom ->
-//
-//                    source.getTileStream(row, col, zoom)
-//                })
-//            }
-//        }
         val mapState = remember {
             // Level 0-19 (Standar Google Maps/OSM)
-            MapState(levelCount = 20, fullWidth = 256 * (1 shl 19), fullHeight = 256 * (1 shl 19)).apply {
+            MapState(
+                levelCount = 20,
+                fullWidth = 256 * (1 shl 19), // Perbaikan: 19 agar tidak kejauhan
+                fullHeight = 256 * (1 shl 19)
+            ).apply {
                 addLayer(TileStreamProvider { row, col, zoom ->
-                try {
-                    val urlString = "https://tile.openstreetmap.org/$zoom/$col/$row.png"
-                    val url = java.net.URL(urlString)
-                    val connection = url.openConnection() as java.net.HttpURLConnection
-
-                    connection.setRequestProperty("User-Agent", "PeakFitApp/1.0 (Android)")
-
-                    connection.connect()
-                    connection.inputStream
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    null
-                }
-            })
+                    try {
+                        val urlString = "https://tile.openstreetmap.org/$zoom/$col/$row.png"
+                        val url = java.net.URL(urlString)
+                        val connection = url.openConnection() as java.net.HttpURLConnection
+                        connection.setRequestProperty("User-Agent", "PeakFitApp/1.0 (Android)")
+                        connection.connect()
+                        connection.inputStream
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        null
+                    }
+                })
             }
         }
 
-//        LaunchedEffect(readyState) {
-//            Coordinate(readyState.startLat, readyState.startLon)
-//            mapState.scrollTo(readyState.startLat, readyState.startLon, 0.001)        }
+        // Zoom level 15 agar terlihat jelas
         LaunchedEffect(readyState) {
-
-            mapState.scrollTo(readyState.startLat, readyState.startLon, 12.0)
+            mapState.scrollTo(readyState.startLat, readyState.startLon, 15.0)
         }
 
+        // Gambar Jejak (Path)
         LaunchedEffect(userPath) {
             userPath.forEachIndexed { index, coord ->
                 val pointId = "path_dot_$index"
@@ -150,6 +136,7 @@ fun MapScreen(
             }
         }
 
+        // Marker Lokasi Saya
         LaunchedEffect(currentLocation) {
             currentLocation?.let { loc ->
                 if (mapState.hasMarker("my_location")) {
@@ -171,10 +158,11 @@ fun MapScreen(
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                // Tombol Lihat Lokasi
                 Button(
                     onClick = {
                         scope.launch {
-                            mapState.scrollTo(readyState.startLat, readyState.startLon, 1.0)
+                            mapState.scrollTo(x=-6.9097,y=107.6303, 1.0)
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Blue),
@@ -185,10 +173,10 @@ fun MapScreen(
                     Text("Lihat Lokasi Gunung")
                 }
 
+                // Tombol Mulai/Selesai
                 Button(
                     onClick = {
                         if (isTracking) {
-                            // 2. LOGIKA BARU: Stop Tracking -> Panggil onFinished()
                             viewModel.stopTracking()
                             onFinished()
                         } else {

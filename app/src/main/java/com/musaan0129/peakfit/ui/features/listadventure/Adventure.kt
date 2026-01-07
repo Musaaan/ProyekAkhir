@@ -14,7 +14,7 @@ data class Adventure(
     val peakElevation: Int = 0,
     val elevationGain: Int = 0,
 
-    val type: AdventureType,
+    val type: AdventureType = AdventureType.TEKTOK,
     val photoUrl: String? = null
 )
 

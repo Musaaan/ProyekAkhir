@@ -74,7 +74,6 @@ dependencies {
 
     implementation(libs.google.gms.location)
     implementation(libs.accompanist.permissions)
-    implementation(libs.firebase.storage)
 
     implementation("com.google.firebase:firebase-storage")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
@@ -84,7 +83,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.firebase.firestore.ktx)
     testImplementation(libs.junit)
-    testImplementation(libs.junit.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

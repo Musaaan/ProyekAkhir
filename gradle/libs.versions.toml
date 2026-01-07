@@ -19,10 +19,8 @@ firebaseUiAuth = "9.1.1"
 coilCompoese = "2.7.0"
 googleServices = "4.4.4"
 lifecycleVMCompose = "2.10.0"
-lifecycleVMCompose = "2.9.4"
-runtime = "1.9.5"
+runtime = "1.10.0"
 firebaseFirestoreKtx = "26.0.2"
-junitJunit = "4.12"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -51,11 +49,9 @@ ovh-plrapps-mapcompose = { module = "ovh.plrapps:mapcompose", version.ref = "map
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist"}
 google-gms-location = {group = "com.google.android.gms", name = "play-services-location", version.ref = "googleGms"}
 material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
-firebase-storage-ktx = { group = "com.google.firebase", name = "firebase-storage-ktx"}
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 firebase-firestore-ktx = { module = "com.google.firebase:firebase-firestore", version.ref = "firebaseFirestoreKtx"}
-junit-junit = { group = "junit", name = "junit", version.ref = "junitJunit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

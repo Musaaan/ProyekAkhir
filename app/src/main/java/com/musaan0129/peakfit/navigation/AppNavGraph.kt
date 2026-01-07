@@ -8,8 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.altitude.TestAltitudeScreen
 import com.musaan0129.peakfit.ui.features.equipment.HikingEquipmentScreen
@@ -45,14 +47,14 @@ fun AppNavGraph(
             )
         }
 
-        composable(route = NavRoutes.CaloriesBurn.route) {
         composable(route = NavRoutes.CaloriesScreen.route) {
             CaloriesScreen()
         }
 
         composable(route = NavRoutes.Profile.route) {
             ProfileScreen(
-                navController = navController,
+                navController = TODO(),
+                appViewModel = TODO()
             )
         }
 
@@ -60,8 +62,7 @@ fun AppNavGraph(
             NewAdventureScreen(
                 viewModel = viewModel,
                 onNavigateBack = { navController.popBackStack() },
-                navController = navController
-                onMapReadyToOpen = {
+                        onMapReadyToOpen = {
                     navController.navigate(NavRoutes.Map.route)
                 }
             )

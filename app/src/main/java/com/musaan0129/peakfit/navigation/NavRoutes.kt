@@ -14,9 +14,7 @@ sealed class NavRoutes(val route: String) {
 
     data object TestAltitude : NavRoutes("test_altitude")
 
-    object Map : NavRoutes("map?x={x}&y={y}") {
-        fun pass(x: Double, y: Double): String = "map?x=$x&y=$y"
-    }
+    object Map : NavRoutes("map?x={x}&y={y}")
 
     data object HikingEquipment : NavRoutes("hiking_equipment")
 }

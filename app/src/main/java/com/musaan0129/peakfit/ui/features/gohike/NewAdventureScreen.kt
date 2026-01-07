@@ -1,63 +1,43 @@
 package com.musaan0129.peakfit.ui.features.gohike
 
-import android.widget.Toast
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
-import com.musaan0129.peakfit.navigation.NavRoutes
-import com.musaan0129.peakfit.ui.theme.PeakFitTheme
+import com.musaan0129.peakfit.ui.features.map.MainViewModel
+import com.musaan0129.peakfit.ui.features.map.MapUiState
 
-// --- DATA DUMMY (HANYA GUNUNG GEDE) ---
-val dummyMountainData = listOf(
-    ProvinceGroup(
-        provinceName = "Jawa Barat",
-        mountains = listOf(
-            Mountain("1", "Gede", -6.78, 106.98)
-        )
-    )
-)
-
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NewAdventureScreen(
-    modifier: Modifier = Modifier,
+    viewModel: MainViewModel,
     onNavigateBack: () -> Unit,
-    navController: NavController
+    onMapReadyToOpen: () -> Unit
 ) {
-    val context = LocalContext.current
+    // PERBAIKAN: Ambil dari StateFlow 'mountains'
+    val mountains by viewModel.mountains.collectAsState()
+    val mapState by viewModel.mapUiState.collectAsState()
 
-    // State Selection
-    var selectedMountain by remember { mutableStateOf<Mountain?>(null) }
-    var selectedProvinceName by remember { mutableStateOf<String?>(null) }
-    var showSheet by remember { mutableStateOf(false) }
-
-    // Hitung total gunung secara otomatis (Hasilnya pasti 1)
-    val totalDestinations = remember { dummyMountainData.sumOf { it.mountains.size } }
+    LaunchedEffect(mapState) {
+        if (mapState is MapUiState.Ready) {
+            onMapReadyToOpen()
+        }
+    }
 
     Scaffold(
-        modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
                 title = { Text("Pilih Destinasi") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Kembali"
-                        )
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
                     }
                 }
             )
@@ -65,103 +45,43 @@ fun NewAdventureScreen(
     ) { innerPadding ->
         Box(
             modifier = Modifier
-                .padding(innerPadding)
                 .fillMaxSize()
+                .padding(innerPadding)
         ) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 16.dp),
-                contentPadding = PaddingValues(bottom = 20.dp)
-            ) {
-                // TEXT JUMLAH DESTINASI
-                item {
-                    Text(
-                        text = "$totalDestinations destinasi tersedia di Indonesia",
-                        modifier = Modifier.padding(vertical = 8.dp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 14.sp
-                    )
+            if (mapState is MapUiState.Loading) {
+                Column(
+                    modifier = Modifier.align(Alignment.Center),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text("Menyiapkan Peta Offline...", style = MaterialTheme.typography.bodyLarge)
                 }
-
-                // LIST GUNUNG
-                dummyMountainData.forEach { provinceGroup ->
-                    stickyHeader {
-                        Text(
-                            text = provinceGroup.provinceName,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
+            } else {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    items(mountains) { mountain ->
+                        Card(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(MaterialTheme.colorScheme.background)
-                                .padding(vertical = 12.dp)
-                        )
-                    }
-                    item {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .clickable {
+                                    viewModel.selectAndLoadMountain(mountain)
+                                },
+                            elevation = CardDefaults.cardElevation(4.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
-                            provinceGroup.mountains.forEach { mountain ->
-                                val isSelected = selectedMountain == mountain
-                                FilterChip(
-                                    selected = isSelected,
-                                    onClick = {
-                                        selectedMountain = mountain
-                                        selectedProvinceName = provinceGroup.provinceName
-                                        showSheet = true
-                                    },
-                                    label = { Text(mountain.name) }
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                Text(
+                                    text = mountain.name,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = MaterialTheme.colorScheme.primary
                                 )
+                                Text(text = "Provinsi: ${mountain.province}")
                             }
                         }
-                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
-
-            // BOTTOM SHEET
-            if (showSheet && selectedMountain != null) {
-                MountainDetailSheet(
-                    mountain = selectedMountain,
-                    provinceName = selectedProvinceName,
-                    onDismiss = {
-                        showSheet = false
-                        selectedMountain = null
-                    },
-                    onCampingClick = {
-                        showSheet = false
-                        navController.navigate(
-                            NavRoutes.HikingEquipment.route + "/${selectedMountain?.id}/${selectedMountain?.name}"
-                        )
-                    },
-                    // BAGIAN TEKTOK
-                    onTektokClick = {
-                        showSheet = false
-
-                        // TODO: ISAN, NANTI GANTI BAGIAN INI KE NAVIGASI PETA (MAP)
-                        Toast.makeText(context, "Membuka Mode Tracking...", Toast.LENGTH_SHORT).show()
-
-                        navController.navigate(NavRoutes.TestAltitude.route) {
-                            popUpTo(NavRoutes.GoHike.route)
-                        }
-                    }
-                )
-            }
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun NewAdventureScreenPreview() {
-    PeakFitTheme {
-        NewAdventureScreen(
-            onNavigateBack = {},
-            modifier = Modifier,
-            navController = rememberNavController()
-        )
     }
 }

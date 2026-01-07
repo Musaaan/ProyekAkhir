@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.firebase.ui.auth.AuthUI
@@ -32,9 +33,12 @@ fun AppBarWithLogout(
         title = {
             Text(text = stringResource(id = appName))
         },
-        colors = TopAppBarDefaults.mediumTopAppBarColors(
+        colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
+            scrolledContainerColor = Color.Unspecified,
+            navigationIconContentColor = Color.Unspecified,
             titleContentColor = MaterialTheme.colorScheme.primary,
+            actionIconContentColor = Color.Unspecified
         ),
         actions = {
             LogoutAction()

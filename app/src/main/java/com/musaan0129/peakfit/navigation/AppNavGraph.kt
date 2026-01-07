@@ -5,12 +5,11 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import com.musaan0129.peakfit.ui.features.calories.CaloriesScreen
 import com.musaan0129.peakfit.ui.features.altitude.TestAltitudeScreen
 import com.musaan0129.peakfit.ui.features.equipment.HikingEquipmentScreen
@@ -18,6 +17,7 @@ import com.musaan0129.peakfit.ui.features.gohike.GoHikeScreen
 import com.musaan0129.peakfit.ui.features.gohike.NewAdventureScreen
 import com.musaan0129.peakfit.ui.features.listadventure.ListAdventureScreen
 import com.musaan0129.peakfit.ui.features.map.MapScreen
+import com.musaan0129.peakfit.ui.features.map.MainViewModel
 import com.musaan0129.peakfit.ui.features.profile.EditProfileScreen
 import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 
@@ -25,7 +25,8 @@ import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 @Composable
 fun AppNavGraph(
     navController: NavHostController,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: MainViewModel = viewModel() // Parameter ini bernama 'viewModel'
 ) {
     NavHost(
         navController = navController,
@@ -35,6 +36,7 @@ fun AppNavGraph(
         composable(route = NavRoutes.ListAdventure.route) {
             ListAdventureScreen()
         }
+
         composable(route = NavRoutes.GoHike.route) {
             GoHikeScreen(
                 onNewAdventureClicked = {
@@ -42,9 +44,12 @@ fun AppNavGraph(
                 }
             )
         }
+
+        composable(route = NavRoutes.CaloriesBurn.route) {
         composable(route = NavRoutes.CaloriesScreen.route) {
             CaloriesScreen()
         }
+
         composable(route = NavRoutes.Profile.route) {
             ProfileScreen(
                 navController = navController,
@@ -53,24 +58,24 @@ fun AppNavGraph(
 
         composable(route = NavRoutes.NewAdventure.route) {
             NewAdventureScreen(
+                viewModel = viewModel,
                 onNavigateBack = { navController.popBackStack() },
                 navController = navController
+                onMapReadyToOpen = {
+                    navController.navigate(NavRoutes.Map.route)
+                }
             )
         }
 
-        composable(
-            route = NavRoutes.Map.route,
-            arguments = listOf(
-                navArgument("x") { type = NavType.FloatType },
-                navArgument("y") { type = NavType.FloatType }
-            )
-        ) { backStackEntry ->
-            val x = backStackEntry.arguments?.getFloat("x")!!.toDouble()
-            val y = backStackEntry.arguments?.getFloat("y")!!.toDouble()
-
+        composable(route = NavRoutes.Map.route) {
             MapScreen(
-                xScale = x,
-                yScale = y
+                viewModel = viewModel,
+
+                onFinished = {
+                    navController.navigate(NavRoutes.ListAdventure.route) {
+                        popUpTo(NavRoutes.Map.route) { inclusive = true }
+                    }
+                }
             )
         }
         composable(route = NavRoutes.EditProfile.route) {

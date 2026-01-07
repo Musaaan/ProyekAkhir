@@ -1,57 +1,54 @@
 package com.musaan0129.peakfit.ui.features.listadventure
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ListAdventureScreen() {
+fun ListAdventureScreen(
+    viewModel: ListAdventureViewModel = viewModel() // Inject ViewModel baru
+) {
+    val adventures by viewModel.activities.collectAsState() // Ambil dari Firebase
     var selectedAdventure by remember { mutableStateOf<Adventure?>(null) }
-
-    rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
     var showSheet by remember { mutableStateOf(false) }
-    var showTimeDetails by remember { mutableStateOf(false) }
 
+    Scaffold(
+        topBar = {
+            TopAppBar(title = { Text("Riwayat Pendakian") })
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
+            if (adventures.isEmpty()) {
+                Text("Belum ada riwayat pendakian.", modifier = Modifier.padding(16.dp))
+            } else {
+                LazyColumn {
+                    items(adventures) { adventure ->
+                        ListAdventureItem(
+                            adventure = adventure,
+                            onClick = {
+                                selectedAdventure = adventure
+                                showSheet = true
+                            }
+                        )
+                    }
+                }
+            }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        LazyColumn {
-            items(DummyAdventure.getDummyData()) { adventure ->
-                ListAdventureItem(
-                    adventure = adventure,
-                    onClick = {
-                        selectedAdventure = adventure
-                        showSheet = true
+            if (showSheet && selectedAdventure != null) {
+                AdventureDetailSheet(
+                    adventure = selectedAdventure!!,
+                    onDismiss = {
+                        showSheet = false
+                        selectedAdventure = null
                     }
                 )
             }
-        }
-
-        // Munculkan BottomSheet
-        if (showSheet && selectedAdventure != null) {
-            AdventureDetailSheet(
-                adventure = selectedAdventure,
-                onDismiss = { showSheet = false}
-            )
-        }
-        if (showTimeDetails) {
-            AdventureDetailTime(
-                adventure = Adventure(1, "Guntur", 2500, "22 Oktober 2025", "3 jam 21 menit","43 menit","50 menit","47 menit","56 menit", 14200, 720,
-                    AdventureType.CAMP),
-                onDismiss = {
-                    showTimeDetails = false
-                }
-            )
         }
     }
 }

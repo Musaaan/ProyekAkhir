@@ -1,13 +1,24 @@
-package com.musaan0129.peakfit.ui.features.gohike
+package com.musaan0129.peakfit.ui.features.gohike // Sesuaikan package
 
-data class Mountain(
-    val id: String,
-    val name: String,
-    val xScale: Double,
-    val yScale: Double
-)
+import com.google.firebase.firestore.PropertyName
 
-data class ProvinceGroup(
-    val provinceName: String,
-    val mountains: List<Mountain>
+data class MountainData(
+    var id: String = "",
+
+    val name: String = "",
+    val province: String = "",
+    val description: String = "",
+    val elevation: Int = 0,
+
+    val difficulty: Double = 0.0,
+
+    @get:PropertyName("asset_file_name")
+    @set:PropertyName("asset_file_name")
+    var assetFileName: String = "",
+
+    val startLat: Double = 0.0,
+    val startLon: Double = 0.0,
+
+    @get:PropertyName("cover_image_url")
+    val coverImageUrl: String = ""
 )

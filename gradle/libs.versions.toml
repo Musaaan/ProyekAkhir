@@ -21,6 +21,7 @@ googleServices = "4.4.4"
 lifecycleVMCompose = "2.9.4"
 runtime = "1.9.5"
 firebaseFirestoreKtx = "26.0.2"
+junitJunit = "4.12"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -50,6 +51,7 @@ material-icons-extended = { group = "androidx.compose.material", name = "materia
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 firebase-firestore-ktx = { module = "com.google.firebase:firebase-firestore", version.ref = "firebaseFirestoreKtx"}
+junit-junit = { group = "junit", name = "junit", version.ref = "junitJunit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

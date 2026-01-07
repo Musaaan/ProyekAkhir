@@ -21,7 +21,7 @@ import com.musaan0129.peakfit.ui.features.profile.ProfileScreen
 fun AppNavGraph(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    viewModel: MainViewModel = viewModel()
+    viewModel: MainViewModel = viewModel() // Parameter ini bernama 'viewModel'
 ) {
     NavHost(
         navController = navController,
@@ -60,7 +60,13 @@ fun AppNavGraph(
 
         composable(route = NavRoutes.Map.route) {
             MapScreen(
-                viewModel = viewModel
+                viewModel = viewModel,
+
+                onFinished = {
+                    navController.navigate(NavRoutes.ListAdventure.route) {
+                        popUpTo(NavRoutes.Map.route) { inclusive = true }
+                    }
+                }
             )
         }
     }

@@ -1,9 +1,8 @@
-package com.musaan0129.peakfit.ui.features.map
+package com.musaan0129.peakfit.ui.features.gohike // Sesuaikan dengan package Anda
 
 import kotlin.math.cos
 import kotlin.math.ln
 import kotlin.math.tan
-
 
 data class Coordinate(
     val lat: Double = 0.0,

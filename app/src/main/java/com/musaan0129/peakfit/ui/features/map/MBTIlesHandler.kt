@@ -11,6 +11,17 @@ import java.io.FileOutputStream
 import java.io.InputStream
 
 suspend fun prepareMapFile(context: Context, assetName: String): String? = withContext(Dispatchers.IO) {
+
+    Log.d("MBTiles", "Mencoba mencari file dengan nama: '$assetName'") // Cek apakah kosong?
+
+    val assets = context.assets.list("")
+    Log.d("MBTiles", "Daftar file di Assets: ${assets?.joinToString()}")
+
+    if (assetName.isEmpty()) {
+        Log.e("MBTiles", "ERROR FATAL: Nama file kosong! Cek data Firestore.")
+        return@withContext null
+    }
+
     val destFile = File(context.filesDir, assetName)
 
     try {
@@ -35,8 +46,9 @@ suspend fun prepareMapFile(context: Context, assetName: String): String? = withC
         Log.d("MBTiles", "Selesai menyalin ke: ${destFile.absolutePath}")
         return@withContext destFile.absolutePath
 
-    } catch (e: Exception) {
-        Log.e("MBTiles", "Gagal menyalin map: ${e.message}")
+    }catch (e: Exception) {
+        Log.e("MBTiles", "Gagal menyalin map: ${e.toString()}")
+        e.printStackTrace()
         return@withContext null
     }
 }

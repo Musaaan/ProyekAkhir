@@ -46,7 +46,7 @@ fun GoHikeScreen(
     modifier: Modifier = Modifier,
     onNewAdventureClicked: () -> Unit
 ) {
-    val forestDark = Color(0xFF1A3B2F)
+    val forestDark = Color(0xFF4CAF50)
     Color(0xFF2E5B48)
     val accentGreen = Color(0xFF4CAF50)
 

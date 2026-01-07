@@ -3,20 +3,15 @@ package com.musaan0129.peakfit.ui.features.listadventure
 import java.util.UUID
 
 data class Adventure(
-    val id: String = UUID.randomUUID().toString(),
-
-    val mountainName: String,
-    val mountainId: String,
-
-
-    val timestamp: Long,
-    val durationSeconds: Long,
-
-    val steps: Int,
-    val distanceMeters: Double,
-    val caloriesBurned: Int,
-
-    val peakElevation: Int,
+    val id: String = "",
+    val mountainId: String = "",
+    val mountainName: String = "",
+    val timestamp: Long = 0L,
+    val durationSeconds: Long = 0L,
+    val steps: Int = 0,
+    val distanceMeters: Double = 0.0,
+    val caloriesBurned: Int = 0,
+    val peakElevation: Int = 0,
     val elevationGain: Int = 0,
 
     val type: AdventureType,

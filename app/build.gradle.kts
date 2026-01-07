@@ -43,6 +43,10 @@ android {
     buildFeatures {
         compose = true
     }
+
+    aaptOptions {
+        noCompress += "mbtiles"
+    }
 }
 
 dependencies {
@@ -74,7 +78,7 @@ dependencies {
 
     implementation("com.google.firebase:firebase-storage")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
-    implementation("com.google.accompanist:accompanist-permissions:0.32.0")
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

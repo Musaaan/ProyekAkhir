@@ -30,7 +30,6 @@ import com.musaan0129.peakfit.ui.features.gohike.AdventureViewModel
 import com.musaan0129.peakfit.util.LocationUtils
 import kotlinx.coroutines.launch
 import ovh.plrapps.mapcompose.api.*
-import ovh.plrapps.mapcompose.core.TileStreamProvider
 import ovh.plrapps.mapcompose.ui.MapUI
 import ovh.plrapps.mapcompose.ui.state.MapState
 
@@ -73,7 +72,7 @@ fun MapScreen(
         val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 5000L).build()
         try {
             fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
-        } catch (e: SecurityException) { }
+        } catch (_: SecurityException) { }
 
         onDispose {
             fusedLocationClient.removeLocationUpdates(locationCallback)
@@ -89,7 +88,7 @@ fun MapScreen(
                 fullWidth = 256 * (1 shl 19),
                 fullHeight = 256 * (1 shl 19)
             ).apply {
-                addLayer(TileStreamProvider { row, col, zoom ->
+                addLayer({ row, col, zoom ->
                     try {
                         val urlString = "https://tile.openstreetmap.org/$zoom/$col/$row.png"
                         val url = java.net.URL(urlString)
@@ -97,7 +96,7 @@ fun MapScreen(
                         connection.setRequestProperty("User-Agent", "PeakFitApp/1.0 (Android)")
                         connection.connect()
                         connection.inputStream
-                    } catch (e: Exception) { null }
+                    } catch (_: Exception) { null }
                 })
             }
         }

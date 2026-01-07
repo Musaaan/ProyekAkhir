@@ -20,7 +20,6 @@ class HikingEquipmentScreenTest {
             val viewModel = AdventureViewModel() // ViewModel dummy
 
             HikingEquipmentScreen(
-                mountainId = "1",
                 mountainName = "Gunung Demo", // <--- Kita tes nama ini
                 onNavigateBack = {},
                 onStartAdventure = {},

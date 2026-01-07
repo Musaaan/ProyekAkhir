@@ -165,7 +165,4 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun resetMapState() {
-        _mapUiState.value = MapUiState.Idle
-    }
 }

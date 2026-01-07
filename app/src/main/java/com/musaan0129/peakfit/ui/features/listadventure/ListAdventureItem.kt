@@ -47,7 +47,7 @@ fun ListAdventureItem(
     val dateString = try {
         val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID"))
         sdf.format(Date(adventure.timestamp))
-    } catch (e: Exception) { "-" }
+    } catch (_: Exception) { "-" }
 
     Card(
         modifier = Modifier

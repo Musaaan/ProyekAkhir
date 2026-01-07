@@ -84,7 +84,6 @@ fun AppNavGraph(
             val mountainName = backStackEntry.arguments?.getString("mountainName")
 
             HikingEquipmentScreen(
-                mountainId = mountainId,
                 mountainName = mountainName,
                 onNavigateBack = { navController.popBackStack() },
                 onStartAdventure = {

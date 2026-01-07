@@ -44,7 +44,6 @@ import com.musaan0129.peakfit.ui.features.gohike.AdventureViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HikingEquipmentScreen(
-    mountainId: String?,
     mountainName: String?,
     onNavigateBack: () -> Unit,
     onStartAdventure: () -> Unit,

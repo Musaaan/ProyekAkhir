@@ -54,7 +54,6 @@ fun GoHikeScreen(
         modifier = modifier
             .fillMaxSize()
             .background(
-                // Efek Gradasi agar terlihat mahal
                 brush = Brush.verticalGradient(
                     colors = listOf(forestDark, Color.Black)
                 )

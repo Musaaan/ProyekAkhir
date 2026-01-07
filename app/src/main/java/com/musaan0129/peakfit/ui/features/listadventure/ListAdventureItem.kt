@@ -48,7 +48,6 @@ fun ListAdventureItem(
     adventure: Adventure,
     onClick: () -> Unit
 ) {
-    // 1. Format Tanggal dari Timestamp (Long) ke String
     val formattedDate = remember(adventure.timestamp) {
         val sdf = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
         sdf.format(Date(adventure.timestamp))
@@ -80,7 +79,6 @@ fun ListAdventureItem(
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // --- BAGIAN KIRI: FOTO / ICON ---
             Box(
                 modifier = Modifier
                     .size(80.dp)
@@ -89,7 +87,6 @@ fun ListAdventureItem(
                 contentAlignment = Alignment.Center
             ) {
                 if (!adventure.photoUrl.isNullOrEmpty()) {
-                    // Jika ada URL foto, tampilkan foto
                     AsyncImage(
                         model = adventure.photoUrl,
                         contentDescription = "Foto Pendakian",
@@ -97,7 +94,6 @@ fun ListAdventureItem(
                         modifier = Modifier.fillMaxSize()
                     )
                 } else {
-                    // Jika tidak ada foto, tampilkan Icon Type
                     Icon(
                         painter = painterResource(id = iconRes),
                         contentDescription = null,
@@ -109,11 +105,9 @@ fun ListAdventureItem(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // --- BAGIAN KANAN: DETAIL ---
             Column(
                 modifier = Modifier.weight(1f)
             ) {
-                // Header: Nama Gunung & Badge Tipe
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -126,7 +120,6 @@ fun ListAdventureItem(
                         modifier = Modifier.weight(1f)
                     )
 
-                    // Badge Tipe (Camping/Tektok)
                     Surface(
                         color = badgeColor.copy(alpha = 0.1f),
                         shape = RoundedCornerShape(8.dp)
@@ -143,7 +136,6 @@ fun ListAdventureItem(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                // Tanggal
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.CalendarToday,
@@ -153,7 +145,7 @@ fun ListAdventureItem(
                     )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = formattedDate, // Hasil format tanggal
+                        text = formattedDate,
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.Gray
                     )
@@ -161,7 +153,6 @@ fun ListAdventureItem(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Statistik Kecil (Jarak & Kalori)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -180,7 +171,6 @@ fun ListAdventureItem(
     }
 }
 
-// Komponen Helper untuk Statistik Kecil
 @Composable
 fun StatChipSmall(icon: ImageVector, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {

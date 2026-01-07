@@ -57,7 +57,7 @@ fun AdventureDetailSheet(
     val scrollState = rememberScrollState()
 
     val formattedDate = remember(adventure.timestamp) {
-        val sdf = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault()) // Contoh: Senin, 12 Oktober 2025
+        val sdf = SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault())
         sdf.format(Date(adventure.timestamp))
     }
 
@@ -77,7 +77,7 @@ fun AdventureDetailSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(scrollState)
-                .padding(bottom = 32.dp) // Padding bawah agar tidak mepet navigation bar
+                .padding(bottom = 32.dp)
         ) {
             Box(
                 modifier = Modifier

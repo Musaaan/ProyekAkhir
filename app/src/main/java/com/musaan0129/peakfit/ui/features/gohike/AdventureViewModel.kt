@@ -16,39 +16,30 @@ import kotlinx.coroutines.launch
 
 class AdventureViewModel : ViewModel() {
 
-    // --- BAGIAN SENSOR ALTITUDE ---
     var currentAltitude by mutableStateOf("0.0 mdpl")
         private set
     var isTracking by mutableStateOf(false)
         private set
     private var trackingJob: Job? = null
 
-    // --- BAGIAN BARU: EQUIPMENT MANAGEMENT ---
 
-    // List yang sedang diedit user
     private val _currentEquipment = mutableStateListOf<EquipmentItem>()
     val currentEquipment: List<EquipmentItem> get() = _currentEquipment
 
-    // Fungsi dipanggil saat masuk halaman Equipment
     fun loadEquipmentForMountain(mountainId: String?) {
-        // Ambil template data (Fallback ke campingList jika null)
         val template = dummyEquipmentList[mountainId] ?: campingEquipmentList
 
-        // Reset list dan isi ulang (Deep copy agar tidak merusak template asli)
         _currentEquipment.clear()
         _currentEquipment.addAll(template.map { it.copy() })
     }
 
-    // Fungsi saat user mencentang checkbox
     fun toggleEquipmentCheck(itemId: String, isChecked: Boolean) {
         val index = _currentEquipment.indexOfFirst { it.id == itemId }
         if (index != -1) {
-            // Update status checked
             _currentEquipment[index] = _currentEquipment[index].copy(isChecked = isChecked)
         }
     }
 
-    // --- LOGIKA START STOP ---
     fun startAdventure(locationUtils: LocationUtils) {
         if (isTracking) return
         isTracking = true

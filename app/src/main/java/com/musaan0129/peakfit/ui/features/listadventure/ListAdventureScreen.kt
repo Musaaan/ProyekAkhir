@@ -12,9 +12,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListAdventureScreen(
-    viewModel: ListAdventureViewModel = viewModel() // Inject ViewModel baru
+    viewModel: ListAdventureViewModel = viewModel()
 ) {
-    val adventures by viewModel.activities.collectAsState() // Ambil dari Firebase
+    val adventures by viewModel.activities.collectAsState()
     var selectedAdventure by remember { mutableStateOf<Adventure?>(null) }
     var showSheet by remember { mutableStateOf(false) }
 

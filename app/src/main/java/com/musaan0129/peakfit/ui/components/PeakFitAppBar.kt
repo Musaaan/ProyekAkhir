@@ -7,6 +7,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,6 +37,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.firebase.ui.auth.AuthUI
 import com.musaan0129.peakfit.R
 import com.musaan0129.peakfit.navigation.AppNavGraph
 import com.musaan0129.peakfit.navigation.NavRoutes
@@ -67,8 +72,6 @@ fun PeakFitAppBar() {
         val currentDestination = navBackStackEntry?.destination
         val currentRoute = currentDestination?.route
 
-        // LOGIKA BARU UNTUK MENAMPILKAN BAR:
-        // Tentukan rute mana saja yang BUKAN layar utama
         val isNonMainScreen = currentRoute == NavRoutes.Profile.route ||
                 currentRoute == NavRoutes.NewAdventure.route ||
                 currentRoute == NavRoutes.WellcomeScreen.route ||
@@ -79,7 +82,6 @@ fun PeakFitAppBar() {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
 
-            // GANTI Logika 'if' di sini
             topBar = {
                 if (showBars) {
                     TopAppBar(
@@ -107,14 +109,11 @@ fun PeakFitAppBar() {
                                     tint = MaterialTheme.colorScheme.secondary
                                 )
                             }
-                            // GANTI IconButton kosong dengan LogoutAction
-//                            LogoutAction()
                         }
                     )
                 }
             },
 
-            // GANTI Logika 'if' di sini juga
             bottomBar = {
                 if (showBars) {
                     NavigationBar {
@@ -160,30 +159,28 @@ private fun LogoutAction() {
     val context = LocalContext.current
     var expanded by remember { mutableStateOf(false) }
     IconButton(onClick = { expanded = true }) {
-//        Icon(
-//            imageVector = Icons.Filled.MoreVert,
-//            contentDescription = stringResource(R.string.lainnya),
-//            // SARAN: Ubah tint ke secondary agar seragam
-//            tint = MaterialTheme.colorScheme.secondary
-//        )
-//        DropdownMenu(
-//            expanded = expanded,
-//            onDismissRequest = { expanded = false}
-//        ) {
-//            DropdownMenuItem(
-//                text = {
-//                    Text(text = stringResource(id = R.string.logout))
-//                },
-//                onClick = {
-//                    expanded = false
-//                    AuthUI.getInstance().signOut(context)
-//                }
-//            )
-//        }
+        Icon(
+            imageVector = Icons.Filled.MoreVert,
+            contentDescription = stringResource(R.string.lainnya),
+            tint = MaterialTheme.colorScheme.secondary
+        )
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false}
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Text(text = stringResource(id = R.string.logout))
+                },
+                onClick = {
+                    expanded = false
+                    AuthUI.getInstance().signOut(context)
+                }
+            )
+        }
     }
 }
 
-// ... (Preview tetap sama)
 @RequiresApi(Build.VERSION_CODES.Q)
 @Preview(showBackground = true)
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)

@@ -69,9 +69,7 @@ fun CaloriesScreen(viewModel: StepCounterViewModel = viewModel()) {
     }
 }
 
-/**
- * ✅ Fungsi untuk memastikan izin sensor aktivitas telah diberikan
- */
+
 @RequiresApi(Build.VERSION_CODES.Q)
 private fun checkAndRequestPermission(context: Context): Boolean {
     val activity = context as? Activity ?: return false

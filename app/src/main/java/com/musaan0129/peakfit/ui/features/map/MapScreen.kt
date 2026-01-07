@@ -93,10 +93,9 @@ fun MapScreen(
         val readyState = mapUiState as MapUiState.Ready
 
         val mapState = remember {
-            // Level 0-19 (Standar Google Maps/OSM)
             MapState(
                 levelCount = 20,
-                fullWidth = 256 * (1 shl 19), // Perbaikan: 19 agar tidak kejauhan
+                fullWidth = 256 * (1 shl 19),
                 fullHeight = 256 * (1 shl 19)
             ).apply {
                 addLayer(TileStreamProvider { row, col, zoom ->
@@ -115,12 +114,10 @@ fun MapScreen(
             }
         }
 
-        // Zoom level 15 agar terlihat jelas
         LaunchedEffect(readyState) {
             mapState.scrollTo(readyState.startLat, readyState.startLon, 15.0)
         }
 
-        // Gambar Jejak (Path)
         LaunchedEffect(userPath) {
             userPath.forEachIndexed { index, coord ->
                 val pointId = "path_dot_$index"
@@ -136,7 +133,6 @@ fun MapScreen(
             }
         }
 
-        // Marker Lokasi Saya
         LaunchedEffect(currentLocation) {
             currentLocation?.let { loc ->
                 if (mapState.hasMarker("my_location")) {
@@ -158,7 +154,6 @@ fun MapScreen(
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Tombol Lihat Lokasi
                 Button(
                     onClick = {
                         scope.launch {
@@ -173,7 +168,6 @@ fun MapScreen(
                     Text("Lihat Lokasi Gunung")
                 }
 
-                // Tombol Mulai/Selesai
                 Button(
                     onClick = {
                         if (isTracking) {

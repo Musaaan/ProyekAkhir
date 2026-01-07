@@ -72,7 +72,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectAndLoadMountain(mountain: MountainData) {
-        // 1. Simpan gunung yang dipilih ke variabel lokal agar bisa dipakai saat Stop Tracking
         currentSelectedMountain = mountain
 
         viewModelScope.launch {
@@ -81,7 +80,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val context = getApplication<Application>().applicationContext
             val assetName = mountain.assetFileName
 
-            // Pastikan fungsi prepareMapFile ada di package yang sama atau diimport
             val path = prepareMapFile(context, assetName)
 
             if (path != null) {
@@ -105,9 +103,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         startTime = System.currentTimeMillis()
     }
 
-    // Perbaikan: Hapus parameter, gunakan currentSelectedMountain
     fun stopTracking() {
-        // Cek jika gunung belum dipilih (seharusnya tidak terjadi jika alur benar)
         val mountain = currentSelectedMountain ?: return
 
         val endTime = System.currentTimeMillis()
@@ -137,10 +133,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val userId = Firebase.auth.currentUser?.uid ?: return
         val db = Firebase.firestore
 
-        // Simpan ke sub-collection activities user
         db.collection("users").document(userId).collection("activities").add(data)
 
-        // Update total statistik user
         db.collection("users").document(userId).update(
             "totalDistance", FieldValue.increment(data.distanceMeters / 1000),
             "totalHikes", FieldValue.increment(1)

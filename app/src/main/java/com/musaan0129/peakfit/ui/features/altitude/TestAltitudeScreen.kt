@@ -28,13 +28,10 @@ fun TestAltitudeScreen(
 ) {
     val context = LocalContext.current
 
-    // 1. Panggil ViewModel di sini
     val viewModel: AdventureViewModel = viewModel()
 
-    // 2. Helper Lokasi
     val locationUtils = remember { LocationUtils(context) }
 
-    // Cek Izin (Logic tetap sama)
     var hasPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
@@ -47,7 +44,6 @@ fun TestAltitudeScreen(
         onResult = { isGranted ->
             hasPermission = isGranted
             if (isGranted) {
-                // Jika izin baru diberikan, langsung start tracking
                 viewModel.startAdventure(locationUtils)
             }
         }
@@ -56,7 +52,7 @@ fun TestAltitudeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Test Sensor Loop") }, // Judul saya ubah dikit
+                title = { Text("Test Sensor Loop") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, "Kembali")
@@ -72,7 +68,6 @@ fun TestAltitudeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Indikator Status (Aktif/Mati)
             Text(
                 text = if (viewModel.isTracking) "• SENSOR AKTIF (Update tiap 5d)" else "• SENSOR MATI",
                 color = if (viewModel.isTracking) Color.Green else Color.Red,
@@ -83,7 +78,6 @@ fun TestAltitudeScreen(
             Text("Ketinggian Terdeteksi:", fontSize = 18.sp)
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 3. Ambil data LANGSUNG dari ViewModel
             Text(
                 text = viewModel.currentAltitude,
                 fontSize = 48.sp,
@@ -93,9 +87,7 @@ fun TestAltitudeScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // 4. Logika Tombol Start/Stop
             if (!viewModel.isTracking) {
-                // TOMBOL START
                 Button(
                     onClick = {
                         if (hasPermission) {
@@ -109,7 +101,6 @@ fun TestAltitudeScreen(
                     Text(if (hasPermission) "START TRACKING" else "Izinkan Lokasi Dulu")
                 }
             } else {
-                // TOMBOL STOP
                 Button(
                     onClick = {
                         viewModel.stopAdventure()

@@ -21,7 +21,6 @@ fun NewAdventureScreen(
     onNavigateBack: () -> Unit,
     onMapReadyToOpen: () -> Unit
 ) {
-    // PERBAIKAN: Ambil dari StateFlow 'mountains'
     val mountains by viewModel.mountains.collectAsState()
     val mapState by viewModel.mapUiState.collectAsState()
 

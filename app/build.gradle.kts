@@ -76,7 +76,7 @@ dependencies {
     implementation(libs.accompanist.permissions)
 
     implementation("com.google.firebase:firebase-storage")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
 
 
     implementation(libs.androidx.runtime)

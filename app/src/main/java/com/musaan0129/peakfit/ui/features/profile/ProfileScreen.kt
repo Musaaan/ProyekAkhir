@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
@@ -65,6 +67,7 @@ fun ProfileScreen(
 ) {
     val context = LocalContext.current
     val stats by appViewModel.userStats.collectAsState()
+    val scrollState = rememberScrollState()
 
     val currentUser = FirebaseAuth.getInstance().currentUser
     val name = currentUser?.displayName ?: "Pengguna"
@@ -79,7 +82,6 @@ fun ProfileScreen(
         val timestamp = currentUser?.metadata?.creationTimestamp
         if (timestamp != null) {
             val date = Date(timestamp)
-            // Format: "DD MMMM YYYY"
             val formatter = SimpleDateFormat("dd MMMM yyyy", Locale("id", "ID"))
             formatter.format(date)
         } else {
@@ -92,6 +94,7 @@ fun ProfileScreen(
             .fillMaxSize()
             .background(Color(0xFFF4F4F8))
             .padding(16.dp)
+            .verticalScroll(scrollState)
     ) {
         Row(
             modifier = Modifier

@@ -23,9 +23,11 @@ import java.util.Locale
 
 @Composable
 fun ListAdventureItem(
-    adventure: Adventure, // Pastikan ini sesuai nama data class Anda
+    adventure: Adventure,
     onClick: () -> Unit = {}
 ) {
+    val indonesiaLocale = Locale.forLanguageTag("id-ID")
+
     val (icon, color, label) = when (adventure.type) {
         AdventureType.CAMPING -> Triple(
             Icons.Default.Home,
@@ -45,7 +47,7 @@ fun ListAdventureItem(
     }
 
     val dateString = try {
-        val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID"))
+        val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", indonesiaLocale)
         sdf.format(Date(adventure.timestamp))
     } catch (_: Exception) { "-" }
 
@@ -75,14 +77,18 @@ fun ListAdventureItem(
                     modifier = Modifier.size(28.dp)
                 )
             }
+
             Spacer(modifier = Modifier.width(16.dp))
+
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = adventure.mountainName,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
+
                 Spacer(modifier = Modifier.height(4.dp))
+
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(4.dp))
@@ -105,9 +111,10 @@ fun ListAdventureItem(
                     color = Color.Gray
                 )
             }
+
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = "+${String.format("%.0f", adventure.elevationGain.toDouble())}m",
+                    text = "+${String.format(indonesiaLocale, "%.0f", adventure.elevationGain.toDouble())}m",
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF2E7D32)

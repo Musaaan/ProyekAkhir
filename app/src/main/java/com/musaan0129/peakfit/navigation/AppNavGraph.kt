@@ -80,7 +80,7 @@ fun AppNavGraph(
             )
         ) { backStackEntry ->
             val context = LocalContext.current
-            val mountainId = backStackEntry.arguments?.getString("mountainId")
+            backStackEntry.arguments?.getString("mountainId")
             val mountainName = backStackEntry.arguments?.getString("mountainName")
 
             HikingEquipmentScreen(
